@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor Coverage: Weekly Update · 18 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E41E26;--slate:#25313D;--navy:#14385C;--muted:#5B6773;--line:#E4E8ED;--bg:#FAF8F5;--card:#FFFFFF;
+--met:#12994B;--interested:#14385C;--unresponsive:#E3A400;--not_interested:#D22630;--no_status:#9BA6B2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--slate);font-family:Lato,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}
+header.top{position:sticky;top:0;z-index:5;background:rgba(250,248,245,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top-in img{height:22px}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{color:var(--slate);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:999px}
+nav a:hover{background:var(--line)}
+#q{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:999px;min-width:220px;background:#fff}
+main{max-width:1280px;margin:0 auto;padding:8px 24px 60px}
+section{padding-top:28px}
+.ttl{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.ttl img{width:30px;height:auto;margin-top:2px}
+.ttl h1,.ttl h2{margin:0;font-weight:900;color:var(--slate)}
+.ttl h1{font-size:30px}.ttl h2{font-size:22px}
+.ttl p{margin:4px 0 0;color:var(--muted);border-left:3px solid var(--red);padding-left:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:#fff;border:1px solid var(--line);border-radius:6px}
+.kpi{padding:16px 18px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi b{display:block;font-size:30px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi span{font-size:11px;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
+.card h3{margin:0 0 4px;font-size:12px;letter-spacing:.08em;font-weight:900}
+.card h3::after{content:"";display:block;width:32px;height:2px;background:var(--red);margin:6px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:700;padding:8px 10px;position:sticky;top:52px;cursor:pointer;user-select:none;white-space:nowrap}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+th[data-dir="asc"]::after{content:" ▲";font-size:9px}th[data-dir="desc"]::after{content:" ▼";font-size:9px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFBFC}
+tbody tr:hover{background:#F1F4F8}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:auto}
+.tbl table th{top:0}
+.mini th{position:static;cursor:default}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.pill{white-space:nowrap}
+.sig-High{color:var(--met);font-weight:700}.sig-Medium{color:#B07F00;font-weight:700}
+.bar{display:grid;grid-template-columns:1fr 110px 34px;gap:10px;align-items:center;padding:4px 0}
+.bar i{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i em{display:block;height:100%;background:var(--navy)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.foot{color:var(--muted);font-size:12px;margin:8px 0 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.chip{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--slate)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{color:var(--muted);font-size:12px;margin-left:auto}
+.mandates{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.mandate h4{margin:0;font-size:17px;font-weight:900}
+.mandate .ask{color:var(--muted);font-size:12px;margin:2px 0 10px}
+.mandate ul{list-style:none;margin:0;padding:0}
+.mandate li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.mandate li span:last-child{color:var(--muted);text-align:right}
+.mandate .tot{margin-top:8px;font-size:12px;color:var(--navy);font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.tag{display:inline-block;font-size:11px;background:#F1F4F8;border-radius:3px;padding:1px 6px;margin:1px 2px 1px 0}
+.ellip{color:var(--muted)}
+footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer img{height:18px}
+@media print{header.top{position:static}th{position:static}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <img id="wm" alt="Sett &amp; Lucas">
+  <nav>
+    <a href="#summary">Summary</a><a href="#sell">Sell-side leads</a><a href="#buyers">Buyer universe</a>
+    <a href="#mandates">Live mandates</a><a href="#follow">Follow-ups</a><a href="#investors">Investors</a>
+  </nav>
+  <input id="q" type="search" placeholder="Search investors, owners, sectors…" aria-label="Search all tables">
+</div></header>
+<main id="app"></main>
+<footer><span id="src"></span><img id="wm2" alt="Sett &amp; Lucas"></footer>
+
+<!-- Data: same content as investor-update-2026-12-18.json, embedded so the page works offline -->
+<script id="deck-data" type="application/json">{
+  "meta": {
+    "title": "Investor Coverage: Weekly Update",
+    "subtitle": "India investor list · as of 18 December 2026",
+    "as_of": "2026-12-18",
+    "source_file": "SL Investor Update 2026-12-18.pptx",
+    "slide_count": 14,
+    "status_legend": {
+      "met": "Interested – met S&L",
+      "interested": "Interested",
+      "unresponsive": "Interested – unresponsive",
+      "not_interested": "Not interested",
+      "no_status": "No status / no response"
+    },
+    "note": "Text the deck shortened with '…' is kept exactly as it appears in the deck."
+  },
+  "summary": {
+    "kpis": [
+      {
+        "label": "INVESTORS TRACKED",
+        "value": 264
+      },
+      {
+        "label": "MET S&L, STILL KEEN",
+        "value": 96
+      },
+      {
+        "label": "INTERESTED (ALL)",
+        "value": 174
+      },
+      {
+        "label": "NOT INTERESTED",
+        "value": 83
+      },
+      {
+        "label": "EXIT SIGNALS (SELL-SIDE)",
+        "value": 50
+      },
+      {
+        "label": "BUYERS / ACQUIRERS",
+        "value": 33
+      },
+      {
+        "label": "FOLLOW-UPS OVERDUE",
+        "value": 174
+      }
+    ],
+    "by_view": [
+      {
+        "view": "Funding · equity",
+        "investors": 239,
+        "met": 84
+      },
+      {
+        "view": "Funding · debt",
+        "investors": 28,
+        "met": 10
+      },
+      {
+        "view": "Sell-side M&A (exit-seeking)",
+        "investors": 106,
+        "met": 46
+      },
+      {
+        "view": "Buy-side M&A (acquirers)",
+        "investors": 33,
+        "met": 18
+      },
+      {
+        "view": "Exit & liquidity partners",
+        "investors": 22,
+        "met": 13
+      }
+    ],
+    "by_owner": [
+      {
+        "owner": "Sri",
+        "investors": 79,
+        "met": 48,
+        "overdue": 73
+      },
+      {
+        "owner": "Karishma",
+        "investors": 76,
+        "met": 11,
+        "overdue": 32
+      },
+      {
+        "owner": "Vijay",
+        "investors": 57,
+        "met": 34,
+        "overdue": 57
+      },
+      {
+        "owner": "Karthik",
+        "investors": 30,
+        "met": 4,
+        "overdue": 12
+      },
+      {
+        "owner": "Pavithra",
+        "investors": 21,
+        "met": 5,
+        "overdue": 18
+      },
+      {
+        "owner": "Gopalakrishnan",
+        "investors": 17,
+        "met": 5,
+        "overdue": 8
+      },
+      {
+        "owner": "Oviyaa",
+        "investors": 14,
+        "met": 3,
+        "overdue": 4
+      },
+      {
+        "owner": "Hari",
+        "investors": 12,
+        "met": 8,
+        "overdue": 11
+      },
+      {
+        "owner": "Karthik (Bharath)",
+        "investors": 6,
+        "met": 0,
+        "overdue": 5
+      }
+    ],
+    "by_sector": [
+      {
+        "sector": "D2C & Consumer",
+        "investors": 141
+      },
+      {
+        "sector": "SaaS & Enterprise Tech",
+        "investors": 120
+      },
+      {
+        "sector": "Sector-agnostic",
+        "investors": 94
+      },
+      {
+        "sector": "Healthcare & Life Sciences",
+        "investors": 92
+      },
+      {
+        "sector": "Fintech & Financial Services",
+        "investors": 91
+      },
+      {
+        "sector": "Deep Tech",
+        "investors": 62
+      },
+      {
+        "sector": "Climate, Energy & EV",
+        "investors": 54
+      },
+      {
+        "sector": "AI",
+        "investors": 50
+      },
+      {
+        "sector": "Manufacturing & Industrials",
+        "investors": 38
+      },
+      {
+        "sector": "Agri & Food",
+        "investors": 29
+      },
+      {
+        "sector": "Education",
+        "investors": 21
+      }
+    ],
+    "footnote": "Counts from the S&L investor dashboard. An investor can sit in several views and sectors. \"Overdue\" = still interested, no logged action in 14+ days."
+  },
+  "sell_side_leads": {
+    "rows": [
+      {
+        "investor": "Unicorn IVC",
+        "signal": "High",
+        "evidence": "Website: Fund I exited; Fund II slated for exits over next three years.",
+        "live_india_cos": 50,
+        "ma_exits": 5,
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Aavishkaar Capital",
+        "signal": "High",
+        "evidence": "S&L call: Funds I–IV fully exited; Fund V winding down in ~2–2.5 yrs; flagged Argoats as an exit opportunity.",
+        "live_india_cos": 46,
+        "ma_exits": 9,
+        "status": "Interested – met",
+        "owners": [
+          "Sri",
+          "Karthik"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "YourNest Venture Capital",
+        "signal": "High",
+        "evidence": "S&L call: Fund 2 (2016–17 vintage) has open positions; prefers acqui-hires/strategic sales via IBs; agreed to share 2–3 company briefs for exit manda…",
+        "live_india_cos": 43,
+        "ma_exits": 7,
+        "status": "Interested – unresponsive",
+        "owners": [
+          "Vijay",
+          "Sri"
+        ],
+        "status_key": "unresponsive"
+      },
+      {
+        "investor": "Ankur Capital",
+        "signal": "High",
+        "evidence": "S&L note: Ankur is exploring M&A for portfolio company Niramai.",
+        "live_india_cos": 34,
+        "ma_exits": 2,
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Pavithra"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Athera Venture Partners",
+        "signal": "High",
+        "evidence": "S&L call: Fund 1 fully exited, Fund 2 nearly; Fund 3 (year 7) expects larger exits in 2–3 yrs; asked to share Fund 3/4 cos exploring strategic exits.",
+        "live_india_cos": 32,
+        "ma_exits": 13,
+        "status": "Interested – unresponsive",
+        "owners": [
+          "Vijay",
+          "Sri",
+          "Karishma"
+        ],
+        "status_key": "unresponsive"
+      },
+      {
+        "investor": "Helion Venture Partners",
+        "signal": "High",
+        "evidence": "No longer deploying new funds; legacy stakes being sold (e.g., exited MoEngage, Dec 2025).",
+        "live_india_cos": 25,
+        "ma_exits": 32,
+        "status": "Not interested",
+        "owners": [
+          "Karishma"
+        ],
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Cornerstone Ventures Partner Fu…",
+        "signal": "High",
+        "evidence": "S&L call: EnParadigm exit discussion with MK; Fund 1 ($50M) fully deployed with more exits targeted; pre-IPO bets carry 18–36 month exit visibility.",
+        "live_india_cos": 21,
+        "ma_exits": 3,
+        "status": "Interested – unresponsive",
+        "owners": [
+          "Sri",
+          "Karishma"
+        ],
+        "status_key": "unresponsive"
+      },
+      {
+        "investor": "Windrose Capital",
+        "signal": "High",
+        "evidence": "Replied that it is not reviewing new deals and is focused on existing portfolio and exit outcomes.",
+        "live_india_cos": 19,
+        "ma_exits": 1,
+        "status": "Not interested",
+        "owners": [
+          "Karishma"
+        ],
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "SBI Ventures ( Neev Fund)",
+        "signal": "High",
+        "evidence": "S&L call: Neev Fund I (2015) is in exit stage; exited SunSource (2021).",
+        "live_india_cos": 6,
+        "ma_exits": 0,
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Inflection Point Ventures",
+        "signal": "Medium",
+        "evidence": "S&L call: may refer portfolio companies needing exit advisory.",
+        "live_india_cos": 274,
+        "ma_exits": 14,
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Fireside Ventures",
+        "signal": "Medium",
+        "evidence": "S&L call: open to portfolio exit discussions.",
+        "live_india_cos": 75,
+        "ma_exits": 14,
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "DSG Consumer Partners",
+        "signal": "Medium",
+        "evidence": "S&L call: thesis targets strategic exits at scale; open to S&L help finding exits.",
+        "live_india_cos": 55,
+        "ma_exits": 10,
+        "status": "Interested – met",
+        "owners": [
+          "Sri",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Chrys Capital",
+        "signal": "Medium",
+        "evidence": "Website: sets a clear exit plan at entry; sold GeBBS Healthcare control to EQT.",
+        "live_india_cos": 24,
+        "ma_exits": 9,
+        "status": "Interested – met",
+        "owners": [
+          "Hari"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "InvAscent",
+        "signal": "Medium",
+        "evidence": "Website: Fund I fully realised; Fund II 10 of 12 realised — remaining assets due for exit.",
+        "live_india_cos": 20,
+        "ma_exits": 11,
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Somerset Indus Capital Partners",
+        "signal": "Medium",
+        "evidence": "Website: 7 exits from 17 investments across 3 funds.",
+        "live_india_cos": 13,
+        "ma_exits": 3,
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Zephyr Peacock India",
+        "signal": "Medium",
+        "evidence": "S&L call: current portfolio exit timeline FY28–29.",
+        "live_india_cos": 11,
+        "ma_exits": 3,
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Panthera Growth Partners",
+        "signal": "Medium",
+        "evidence": "S&L call: Fund 1 mostly exited; buys secondaries up to $3M.",
+        "live_india_cos": 11,
+        "ma_exits": 3,
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "July Ventures",
+        "signal": "Medium",
+        "evidence": "S&L call: open to secondary/structured transactions in Borderless, Money Club and Loan Tap.",
+        "live_india_cos": 9,
+        "ma_exits": 1,
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Stakeboat",
+        "signal": "Medium",
+        "evidence": "Website: operating partner that explicitly works to 'pave the way for successful exits'.",
+        "live_india_cos": 9,
+        "ma_exits": 1,
+        "status": "Not interested",
+        "owners": [
+          "Oviyaa"
+        ],
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "AIS & Co",
+        "signal": "Medium",
+        "evidence": "S&L call: has a ₹5–6 Cr revenue business seeking a buyer.",
+        "live_india_cos": null,
+        "ma_exits": null,
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Translation Endeavours",
+        "signal": "Medium",
+        "evidence": "S&L call: open to S&L advising portfolio companies seeking strategic exit.",
+        "live_india_cos": null,
+        "ma_exits": null,
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "LVX Ventures",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (585 funded cos) and 54 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 585,
+        "ma_exits": 54,
+        "status": "Interested – unresponsive",
+        "owners": [
+          "Vijay",
+          "Pavithra",
+          "Sri"
+        ],
+        "status_key": "unresponsive"
+      },
+      {
+        "investor": "Blume Ventures",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (233 funded cos) and 45 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 233,
+        "ma_exits": 45,
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Sri",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "TitanCapital",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (230 funded cos) and 23 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 230,
+        "ma_exits": 23,
+        "status": "Interested",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "interested"
+      },
+      {
+        "investor": "Alteria Capital",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (223 funded cos) and 21 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 223,
+        "ma_exits": 21,
+        "status": "Not interested",
+        "owners": [
+          "Gopalakrishnan"
+        ],
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "IAN Group",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (223 funded cos) and 19 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 223,
+        "ma_exits": 19,
+        "status": "Interested",
+        "owners": [
+          "Hari",
+          "Karishma"
+        ],
+        "status_key": "interested"
+      },
+      {
+        "investor": "Peak XV Partners",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (223 funded cos) and 40 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 223,
+        "ma_exits": 40,
+        "status": "Interested",
+        "owners": [
+          "Karishma"
+        ],
+        "status_key": "interested"
+      },
+      {
+        "investor": "Trifecta Capital",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (179 funded cos) and 15 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 179,
+        "ma_exits": 15,
+        "status": "Interested – unresponsive",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "unresponsive"
+      },
+      {
+        "investor": "Mumbai Angels",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (167 funded cos) and 35 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 167,
+        "ma_exits": 35,
+        "status": "Not interested",
+        "owners": [
+          "Karthik"
+        ],
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Anicut Capital",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (145 funded cos) and 15 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 145,
+        "ma_exits": 15,
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Innoven Capital",
+        "signal": "Medium",
+        "evidence": "Large live India portfolio (135 funded cos) and 37 M&A exits on record (Tracxn) — exits likely needed over time.",
+        "live_india_cos": 135,
+        "ma_exits": 37,
+        "status": "Interested – met",
+        "owners": [
+          "Pavithra"
+        ],
+        "status_key": "met"
+      }
+    ],
+    "title": "Sell-side Leads: Investors Signalling Exits",
+    "subtitle": "Their portfolio companies are candidates for sell-side mandates",
+    "footnote": "High = told S&L or states publicly it is exiting. Medium = open to exit help, or a large live portfolio with a solid M&A record (top 10 of 29 shown). Confirm before acting."
+  },
+  "buyer_universe": {
+    "rows": [
+      {
+        "investor": "Bajaj Finserv Ventures",
+        "buyer_role": "Strategic CVC",
+        "what_they_buy": "Bajaj Finserv's venture arm (financial-services adjacencies).",
+        "ticket": null,
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Kedaara Capital",
+        "buyer_role": "Minority + buyouts",
+        "what_they_buy": "S&L call: current fund ~50/50 minority growth vs buyouts; will review portfolio companies for strategic M&A fit.",
+        "ticket": "$60–70M+",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "July Ventures",
+        "buyer_role": "Secondary / structured",
+        "what_they_buy": "Open to secondary/structured deals in its fintech portfolio.",
+        "ticket": "~₹5–60 Cr (est.)",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Zephyr Peacock India",
+        "buyer_role": "Portfolio acquirer",
+        "what_they_buy": "S&L call: portfolio company buying construction-materials/B2B procurement firms (₹50–150 Cr revenue, South India + Maharashtra, 5%+ EBITDA); GaN portfolio co (…",
+        "ticket": "$3–5M, up to $8M",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Premji Invest",
+        "buyer_role": "Primary & secondary",
+        "what_they_buy": "S&L call: buys primary or secondary; industrials team historically buyout-led.",
+        "ticket": "$30–70M",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "NIIF",
+        "buyer_role": "Control (infra)",
+        "what_they_buy": "Website: control deals (IntelliSmart, iBus) and a buyout (Vixar).",
+        "ticket": "~₹40–1000 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Avataar Ventures",
+        "buyer_role": "Bolt-on support",
+        "what_they_buy": "Website: offers inorganic M&A support to portfolio companies.",
+        "ticket": "$20–25M",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "360 ONE Asset",
+        "buyer_role": "Secondaries + acquisition fin…",
+        "what_they_buy": "Runs secondaries and pre-IPO funds; private credit funds finance acquisitions and stake buyouts.",
+        "ticket": "~₹100–800 Cr (est.)",
+        "status": "Interested – unresponsive",
+        "status_key": "unresponsive"
+      },
+      {
+        "investor": "Multiples Alternate Asset Manag…",
+        "buyer_role": "Control & growth PE",
+        "what_they_buy": "Growth, control acquisitions, platform builds and continuation vehicles (e.g., $430M multi-asset CV).",
+        "ticket": "$35–200M (sweet spot $50–90…",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Stakeboat",
+        "buyer_role": "Control-oriented PE",
+        "what_they_buy": "Tracxn lists it as a PE firm focused on acquiring companies; growth-stage healthcare, manufacturing, B2B tech.",
+        "ticket": "~₹40–250 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Baring Private Equity Partners…",
+        "buyer_role": "Bolt-on support",
+        "what_they_buy": "Website: helps portfolio companies identify and manage acquisitions.",
+        "ticket": "~₹5–60 Cr (est.)",
+        "status": "Interested",
+        "status_key": "interested"
+      },
+      {
+        "investor": "Ascent capital",
+        "buyer_role": "Control & growth PE",
+        "what_they_buy": "Mid-market growth capital plus buyouts (LBO/MBO/MBI), $10–30M.",
+        "ticket": "$10–30M",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Pratithi Investments",
+        "buyer_role": "Late-stage debt & equity",
+        "what_they_buy": "Mostly later-stage debt and equity; co-invests with institutions.",
+        "ticket": "~₹40–250 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Creador",
+        "buyer_role": "Minority or majority",
+        "what_they_buy": "S&L call: open to minority/majority and primary/secondary; revenue ≥ ₹300 Cr.",
+        "ticket": "$40–150M",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Affirma Capital",
+        "buyer_role": "Control PE + bolt-ons",
+        "what_they_buy": "Builds champions via bolt-on M&A (40+ since 2019); India fund writes ₹200–500 Cr for meaningful stakes in ₹500–2,500 Cr EV companies.",
+        "ticket": "₹200–500 Cr (Agastya India…",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "General Atlantic",
+        "buyer_role": "Growth / platform bolt-ons",
+        "what_they_buy": "Hospital platform Ujala (North India); min ~$100M cheque.",
+        "ticket": "Min ~$100M",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "WestBridge Capital",
+        "buyer_role": "Growth to buyout",
+        "what_they_buy": "S&L call: invests Series A to public markets incl. buyouts; holds majority stakes in some consumer brands.",
+        "ticket": "$10–500M (site); software m…",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Unilever Venture",
+        "buyer_role": "Strategic CVC",
+        "what_they_buy": "Unilever's venture arm (consumer); group has acquired Indian D2C brands.",
+        "ticket": "~₹5–60 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Alpha Alternatives",
+        "buyer_role": "Acquirer of asset managers",
+        "what_they_buy": "Acquired Auxano Capital; integrated Elysium; pre-IPO growth strategies.",
+        "ticket": "~₹5–150 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Inviga Healthcare Fund",
+        "buyer_role": "Control healthcare investor",
+        "what_they_buy": "S&L call: open to majority or 20–25% with control; acquired Milann fertility chain; bought 21% secondary in Forus Health.",
+        "ticket": "Majority or 20–25% with con…",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Eagle10 Ventures",
+        "buyer_role": "Acquisitions of stalled SaaS",
+        "what_they_buy": "S&L call: interested in acquiring stalled $1–3M ARR startups.",
+        "ticket": "~₹0.5–60 Cr (est.)",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Newquest",
+        "buyer_role": "Secondaries buyer",
+        "what_they_buy": "Asia secondaries specialist (GP-led continuation vehicles, direct secondaries).",
+        "ticket": "~₹40–250 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Truenorth",
+        "buyer_role": "PE + special-situations credit",
+        "what_they_buy": "Mid-sized India-centric businesses; private credit incl. special situations & distressed.",
+        "ticket": "~₹100–800 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Pidilite Ventures",
+        "buyer_role": "Strategic CVC",
+        "what_they_buy": "Pidilite's venture arm — home improvement, construction chemicals, building materials; strategic synergy buyer.",
+        "ticket": "~₹0.5–8 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Novo holdings",
+        "buyer_role": "Strategic / control",
+        "what_they_buy": "Novo Nordisk Foundation's investor; controlling owner of Novo Nordisk & Novonesis; India healthcare deals.",
+        "ticket": "~₹40–250 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Capri Xponentia Managers LLP :…",
+        "buyer_role": "Special situations",
+        "what_they_buy": "Capri Global's India special-situations platform.",
+        "ticket": "~₹5–150 Cr (est.)",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Vystra Capital",
+        "buyer_role": "Search-fund style acquirer",
+        "what_they_buy": "Buys majority of ONE founder-succession business (B2B/niche manufacturing, specialty industrials, B2B & IT services); revenue ₹100–300 Cr. S&L: 'Plan next cour…",
+        "ticket": "Buys whole company: revenue…",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Chrys Capital",
+        "buyer_role": "Bolt-ons via portfolio",
+        "what_they_buy": "S&L call: smaller assets only via bolt-on acquisition for a portfolio company (e.g., hospitals); fund threshold ₹500 Cr+ revenue.",
+        "ticket": "~₹40–800 Cr (est.)",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Catamaran Ventures",
+        "buyer_role": "Family office (manufacturing)",
+        "what_they_buy": "Narayana Murthy family office; growth capital for manufacturing.",
+        "ticket": "~₹5–250 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "Panthera Growth Partners",
+        "buyer_role": "Secondaries (small)",
+        "what_they_buy": "Buys secondaries up to ~$3M.",
+        "ticket": "$15–25M; secondaries up to…",
+        "status": "Interested – met",
+        "status_key": "met"
+      },
+      {
+        "investor": "Aditya Birla Ventures",
+        "buyer_role": "Strategic CVC",
+        "what_they_buy": "Aditya Birla group's venture arm.",
+        "ticket": "~₹0.5–60 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "General Catalyst",
+        "buyer_role": "Control (selective)",
+        "what_they_buy": "Acquired a US hospital system (Summa Health, 2024).",
+        "ticket": "~₹5–60 Cr (est.)",
+        "status": "Not interested",
+        "status_key": "not_interested"
+      },
+      {
+        "investor": "NuVentures",
+        "buyer_role": "Corporate parent (IT)",
+        "what_they_buy": "Capital from an IT company's partners; contact covers the M&A side (US delivery centres).",
+        "ticket": "~₹40–250 Cr (est.)",
+        "status": "No response",
+        "status_key": "no_status"
+      }
+    ],
+    "title": "Buyer Universe: Who Acquires",
+    "subtitle": "Control PE, bolt-on platforms, strategic CVCs, search funds and secondaries buyers"
+  },
+  "live_mandates": {
+    "mandates": [
+      {
+        "company": "Acton Labs",
+        "ask": "Sell to a strategic buyer",
+        "sector": "Manufacturing & Industrials",
+        "top_matches": [
+          {
+            "investor": "Ascent capital",
+            "ticket": "$10–30M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Avataar Ventures",
+            "ticket": "$20–25M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Creador",
+            "ticket": "$40–150M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Kedaara Capital",
+            "ticket": "$60–70M+",
+            "status_key": "met"
+          },
+          {
+            "investor": "Vystra Capital",
+            "ticket": "Buys whole company:…",
+            "status_key": "met"
+          },
+          {
+            "investor": "WestBridge Capital",
+            "ticket": "$10–500M (site); so…",
+            "status_key": "met"
+          },
+          {
+            "investor": "Bajaj Finserv Ventures",
+            "ticket": null,
+            "status_key": "met"
+          }
+        ],
+        "total_matching_investors": 14
+      },
+      {
+        "company": "Pharynx AI",
+        "ask": "Fundraise",
+        "sector": "AI",
+        "top_matches": [
+          {
+            "investor": "8i Ventures",
+            "ticket": "$250K–2M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Ankur Capital",
+            "ticket": "$0.5–2M initial",
+            "status_key": "met"
+          },
+          {
+            "investor": "Antler",
+            "ticket": "~₹4 Cr pre-seed",
+            "status_key": "met"
+          },
+          {
+            "investor": "Arali Ventures",
+            "ticket": "$250K–1.5M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Ascent capital",
+            "ticket": "$10–30M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Avataar Ventures",
+            "ticket": "$20–25M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Blume Ventures",
+            "ticket": "$1.5–3M",
+            "status_key": "met"
+          }
+        ],
+        "total_matching_investors": 96
+      },
+      {
+        "company": "Shoegr",
+        "ask": "Raise ₹6 Cr",
+        "sector": "D2C & Consumer",
+        "top_matches": [
+          {
+            "investor": "InfoEdge Ventures",
+            "ticket": "$300K–5M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Swishin Ventures",
+            "ticket": "₹1–4 Cr",
+            "status_key": "met"
+          },
+          {
+            "investor": "Inflection Point Ventures",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "Mount Judi Venture",
+            "ticket": "₹2–25 Cr",
+            "status_key": "interested"
+          },
+          {
+            "investor": "Artha Venture",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "interested"
+          },
+          {
+            "investor": "Culture Cap",
+            "ticket": "~₹0.5–8 Cr (est.)",
+            "status_key": "interested"
+          },
+          {
+            "investor": "Finvolve",
+            "ticket": "~₹0.5–250 Cr (est.)",
+            "status_key": "interested"
+          }
+        ],
+        "total_matching_investors": 52
+      },
+      {
+        "company": "KMC / OneHealth",
+        "ask": "Raise ₹30 Cr",
+        "sector": "Healthcare & Life Sciences",
+        "top_matches": [
+          {
+            "investor": "Blume Ventures",
+            "ticket": "$1.5–3M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Inviga Healthcare Fund",
+            "ticket": "Majority or 20–25%…",
+            "status_key": "met"
+          },
+          {
+            "investor": "Anicut Capital",
+            "ticket": "~₹40–250 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "IndiaQuotient",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "Baring Private Equity Partner…",
+            "ticket": "~₹5–60 Cr (est.)",
+            "status_key": "interested"
+          },
+          {
+            "investor": "FirstBridge",
+            "ticket": "~₹5–250 Cr (est.)",
+            "status_key": "interested"
+          },
+          {
+            "investor": "India Alternatives",
+            "ticket": "~₹40–250 Cr (est.)",
+            "status_key": "interested"
+          }
+        ],
+        "total_matching_investors": 57
+      },
+      {
+        "company": "Vendor Infra",
+        "ask": "Raise ₹12 Cr",
+        "sector": "Real Estate & Infra",
+        "top_matches": [
+          {
+            "investor": "Blume Ventures",
+            "ticket": "$1.5–3M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Eximius Ventures",
+            "ticket": "$0.5–1M",
+            "status_key": "unresponsive"
+          },
+          {
+            "investor": "3one4 Capital",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "unresponsive"
+          },
+          {
+            "investor": "Athera Venture Partners",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "unresponsive"
+          },
+          {
+            "investor": "Pravega Ventures",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "unresponsive"
+          },
+          {
+            "investor": "SwiftSeed Ventures",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "unresponsive"
+          },
+          {
+            "investor": "YourNest Venture Capital",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "unresponsive"
+          }
+        ],
+        "total_matching_investors": 38
+      },
+      {
+        "company": "Voltran",
+        "ask": "Raise ₹10 Cr",
+        "sector": "Climate, Energy & EV",
+        "top_matches": [
+          {
+            "investor": "Blume Ventures",
+            "ticket": "$1.5–3M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Chiratae Ventures",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "Equanimity Investment",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "Inflection Point Ventures",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "Rainmatter",
+            "ticket": "~₹0.5–8 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "ZeCa Ventures",
+            "ticket": "~₹5–60 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "Fundalogical Ventures",
+            "ticket": "Up to $10M over rou…",
+            "status_key": "interested"
+          }
+        ],
+        "total_matching_investors": 57
+      },
+      {
+        "company": "Uzhavarbumi",
+        "ask": "Raise ₹20 Cr",
+        "sector": "Agri & Food",
+        "top_matches": [
+          {
+            "investor": "8i Ventures",
+            "ticket": "$250K–2M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Ankur Capital",
+            "ticket": "$0.5–2M initial",
+            "status_key": "met"
+          },
+          {
+            "investor": "Blume Ventures",
+            "ticket": "$1.5–3M",
+            "status_key": "met"
+          },
+          {
+            "investor": "InfoEdge Ventures",
+            "ticket": "$300K–5M",
+            "status_key": "met"
+          },
+          {
+            "investor": "Malpani Ventures",
+            "ticket": "₹3–10 Cr first cheq…",
+            "status_key": "met"
+          },
+          {
+            "investor": "Unicorn IVC",
+            "ticket": "₹10–15 Cr avg (Fund…",
+            "status_key": "met"
+          },
+          {
+            "investor": "Zephyr Peacock India",
+            "ticket": "$3–5M, up to $8M",
+            "status_key": "met"
+          }
+        ],
+        "total_matching_investors": 51
+      },
+      {
+        "company": "Taxina",
+        "ask": "Raise $3M (~₹26 Cr)",
+        "sector": "SaaS & Enterprise Tech",
+        "top_matches": [
+          {
+            "investor": "Blume Ventures",
+            "ticket": "$1.5–3M",
+            "status_key": "met"
+          },
+          {
+            "investor": "InfoEdge Ventures",
+            "ticket": "$300K–5M",
+            "status_key": "met"
+          },
+          {
+            "investor": "IndiaQuotient",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "Inflection Point Ventures",
+            "ticket": "~₹0.5–60 Cr (est.)",
+            "status_key": "met"
+          },
+          {
+            "investor": "Fundalogical Ventures",
+            "ticket": "Up to $10M over rou…",
+            "status_key": "interested"
+          },
+          {
+            "investor": "Riverwalk Holdings",
+            "ticket": "Min ₹25 Cr",
+            "status_key": "interested"
+          },
+          {
+            "investor": "FirstBridge",
+            "ticket": "~₹5–250 Cr (est.)",
+            "status_key": "interested"
+          }
+        ],
+        "total_matching_investors": 55
+      }
+    ],
+    "title": "Live Mandates: Best-fit Investors",
+    "subtitle": "Top matches from the dashboard; investors who already said no are excluded",
+    "legend": "● Met S&L    ● Interested    ● Interested but unresponsive    ● No status yet"
+  },
+  "follow_ups": {
+    "rows": [
+      {
+        "owner": "Sri",
+        "investor": "Kedaara Capital",
+        "status": "Interested – met",
+        "last_action": "2026-05-27",
+        "days_since": 205,
+        "next_action": "Too small for them May fit portfolio company",
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "Sanctum Wealth",
+        "status": "Interested – met",
+        "last_action": "2026-05-27",
+        "days_since": 205,
+        "next_action": "Send corporate deck In touch for future projects",
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "Keynote India",
+        "status": "Interested – met",
+        "last_action": "2026-05-28",
+        "days_since": 204,
+        "next_action": "This was an IPO discusssion to help us with projecys which we will take to IPO in future",
+        "status_key": "met"
+      },
+      {
+        "owner": "Pavithra",
+        "investor": "Bluehill.VC",
+        "status": "Interested – met",
+        "last_action": "2026-05-29",
+        "days_since": 203,
+        "next_action": "Will connect in the future when we get relevant deals",
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "SM Mehta Capital Advisrors",
+        "status": "Interested – met",
+        "last_action": "2026-06-03",
+        "days_since": 198,
+        "next_action": "This was an IPO discusssion to help us with projecys which we will take to IPO in future",
+        "status_key": "met"
+      },
+      {
+        "owner": "Pavithra",
+        "investor": "Pinwheel Ventures",
+        "status": "Interested – met",
+        "last_action": "2026-06-03",
+        "days_since": 198,
+        "next_action": "Will connect in the future when we get relevant deals",
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "SN Capital",
+        "status": "Interested – met",
+        "last_action": "2026-06-03",
+        "days_since": 198,
+        "next_action": "Future communication for IPO | This was an IPO discusssion to help us with projecys which we will take to IPO in future",
+        "status_key": "met"
+      },
+      {
+        "owner": "Hari",
+        "investor": "Multiples Alternate Asset Manag…",
+        "status": "Interested – met",
+        "last_action": "2026-06-04",
+        "days_since": 197,
+        "next_action": null,
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "Transition VC",
+        "status": "Interested – met",
+        "last_action": "2026-06-14",
+        "days_since": 187,
+        "next_action": "They Passed on Voltran | Voltran Teaser shared - They passed on Voltran",
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "H-Zone Capital",
+        "status": "Interested – unresponsive",
+        "last_action": "2026-06-23",
+        "days_since": 178,
+        "next_action": "Unresponsive - No Alternate",
+        "status_key": "unresponsive"
+      },
+      {
+        "owner": "Pavithra",
+        "investor": "Baring Private Equity Partners…",
+        "status": "Interested",
+        "last_action": "2026-06-30",
+        "days_since": 171,
+        "next_action": "IC scheduling | Follow up done on 29th June",
+        "status_key": "interested"
+      },
+      {
+        "owner": "Pavithra",
+        "investor": "Morphosis Venture Advisors",
+        "status": "Interested",
+        "last_action": "2026-06-30",
+        "days_since": 171,
+        "next_action": "IC scheduling | IC scheduling for 1st week of July",
+        "status_key": "interested"
+      },
+      {
+        "owner": "Hari",
+        "investor": "General Atlantic",
+        "status": "Interested – met",
+        "last_action": "2026-06-30",
+        "days_since": 171,
+        "next_action": null,
+        "status_key": "met"
+      },
+      {
+        "owner": "Vijay",
+        "investor": "HealthKois",
+        "status": "Interested – unresponsive",
+        "last_action": "2026-07-01",
+        "days_since": 170,
+        "next_action": "Unresponsive",
+        "status_key": "unresponsive"
+      },
+      {
+        "owner": "Suraj",
+        "investor": "Nippon Alternatives",
+        "status": "Interested – unresponsive",
+        "last_action": "2026-07-01",
+        "days_since": 170,
+        "next_action": "Unresponsive",
+        "status_key": "unresponsive"
+      },
+      {
+        "owner": "Sri",
+        "investor": "WestBridge Capital",
+        "status": "Interested – met",
+        "last_action": "2026-07-01",
+        "days_since": 170,
+        "next_action": "Send Xopa and Medpiper | Ticket size is $15-$20 M across US and india - Domicile not an issue",
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "Zephyr Peacock India",
+        "status": "Interested – met",
+        "last_action": "2026-07-06",
+        "days_since": 165,
+        "next_action": "Passed on Voltran | KMC & Voltran teaser sent - Cam back as Not interested",
+        "status_key": "met"
+      },
+      {
+        "owner": "Hari",
+        "investor": "Ascent capital",
+        "status": "Interested – met",
+        "last_action": "2026-07-06",
+        "days_since": 165,
+        "next_action": "Told not interes in KMC",
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "AIS & Co",
+        "status": "Interested – met",
+        "last_action": "2026-07-07",
+        "days_since": 164,
+        "next_action": "Keep in touch for any mutual buy side sell side interest | They are financial advisory firm. They co invest on their ma…",
+        "status_key": "met"
+      },
+      {
+        "owner": "Sri",
+        "investor": "Xponentia Capital",
+        "status": "Interested – met",
+        "last_action": "2026-07-07",
+        "days_since": 164,
+        "next_action": "IC Completed | Did not pitch any cleints as its Not a fit for any current mandates as their ticket size is 100 cr to 30…",
+        "status_key": "met"
+      },
+      {
+        "owner": "Vijay",
+        "investor": "8i Ventures",
+        "status": "Interested – met",
+        "last_action": "2026-07-08",
+        "days_since": 163,
+        "next_action": "Not interested in Medpiper | In-person meeting on 27-May-2026 (8i & Medpiper)",
+        "status_key": "met"
+      },
+      {
+        "owner": "Vijay",
+        "investor": "Fireside Ventures",
+        "status": "Interested – met",
+        "last_action": "2026-07-08",
+        "days_since": 163,
+        "next_action": "Shoegr will be a fit | 1/ Send Shoegr deck 2/ Send Uzhavarbumi deck | Saurabh (Shoegr) is in touch with them",
+        "status_key": "met"
+      },
+      {
+        "owner": "Vijay",
+        "investor": "100Unicorns",
+        "status": "Interested – unresponsive",
+        "last_action": "2026-07-08",
+        "days_since": 163,
+        "next_action": "Unresponsive",
+        "status_key": "unresponsive"
+      },
+      {
+        "owner": "Vijay",
+        "investor": "BEENEXT",
+        "status": "Interested – met",
+        "last_action": "2026-07-08",
+        "days_since": 163,
+        "next_action": null,
+        "status_key": "met"
+      },
+      {
+        "owner": "Vijay",
+        "investor": "Quadria Capital",
+        "status": "Interested – unresponsive",
+        "last_action": "2026-07-08",
+        "days_since": 163,
+        "next_action": "Unresponsive",
+        "status_key": "unresponsive"
+      },
+      {
+        "owner": "Vijay",
+        "investor": "3one4 Capital",
+        "status": "Interested – unresponsive",
+        "last_action": "2026-07-08",
+        "days_since": 163,
+        "next_action": "Unresponsive | Shoegr teaser sent",
+        "status_key": "unresponsive"
+      }
+    ],
+    "title": "Follow-ups Due",
+    "subtitle": "Interested investors with no logged action in 14+ days",
+    "footnote": "Oldest 26 of 174 overdue follow-ups shown; the full list is on the dashboard."
+  },
+  "investors_in_view": {
+    "rows": [
+      {
+        "investor": "3i Partners",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "₹1–8 Cr",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Manufacturing & Industrials ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "8i Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$250K–2M",
+        "sectors": [
+          "Sector-agnostic",
+          "D2C & Consumer",
+          "Fintech & Financial Serv…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Affirma Capital",
+        "type": "Private equity",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth",
+          "Lat…"
+        ],
+        "ticket": "₹200–500 Cr (Agastya India…",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Fintech & Financial Services ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Hari",
+          "Gopalakrishnan"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Ankur Capital",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$0.5–2M initial",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "AI",
+          "Deep Tech",
+          "Semiconductor…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Pavithra"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Antler",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "~₹4 Cr pre-seed",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Fintech & Financial Services ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Arali Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$250K–1.5M",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Manufacturing & Industrials ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Ascent capital",
+        "type": "Private equity",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth",
+          "Buy…"
+        ],
+        "ticket": "$10–30M",
+        "sectors": [
+          "Sector-agnostic",
+          "SaaS & Enterprise Tech"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Hari"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Asha Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Early (Series A–B)"
+        ],
+        "ticket": "$2–10M",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Fintech & Financial Services ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Hari",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Avataar Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth"
+        ],
+        "ticket": "$20–25M",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Manufacturing & Industrials ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Oviyaa",
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "BlackSoil",
+        "type": "Venture debt / privat…",
+        "stage": [
+          "Debt"
+        ],
+        "ticket": "₹1–150 Cr debt",
+        "sectors": [
+          "D2C & Consumer",
+          "Healthcare & Life Sciences",
+          "Fintech & Fin…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Oviyaa",
+          "Gopalakrish…"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Blume Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$1.5–3M",
+        "sectors": [
+          "Sector-agnostic",
+          "Healthcare & Life Sciences",
+          "SaaS & Enter…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Sri",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Capital2B",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$200K–3M first cheque",
+        "sectors": [
+          "Deep Tech",
+          "SaaS & Enterprise Tech"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Creador",
+        "type": "Private equity",
+        "stage": [
+          "Growth",
+          "Late / Pre-IPO",
+          "Buyout…"
+        ],
+        "ticket": "$40–150M",
+        "sectors": [
+          "D2C & Consumer",
+          "Healthcare & Life Sciences",
+          "Manufacturing…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Pavithra"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "DSG Consumer Partners",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$5–10M growth",
+        "sectors": [
+          "D2C & Consumer",
+          "Fintech & Financial Services",
+          "Agri & Food"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Elevation Capital",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$15–20M lead",
+        "sectors": [
+          "Sector-agnostic",
+          "D2C & Consumer",
+          "Healthcare & Life Scienc…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Hari",
+          "Karthik",
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Endiya Partners",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "Up to $2M first cheque",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Manufacturing & Industrials ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "General Atlantic",
+        "type": "Private equity",
+        "stage": [
+          "Growth"
+        ],
+        "ticket": "Min ~$100M",
+        "sectors": [
+          "D2C & Consumer",
+          "Healthcare & Life Sciences",
+          "Fintech & Fin…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Hari"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "ICICI Venture",
+        "type": "Private equity",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth",
+          "Lat…"
+        ],
+        "ticket": "$10–50M",
+        "sectors": [
+          "Sector-agnostic",
+          "D2C & Consumer",
+          "Fintech & Financial Serv…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Karthik"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "InfoEdge Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$300K–5M",
+        "sectors": [
+          "Sector-agnostic",
+          "Deep Tech"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Inviga Healthcare Fund",
+        "type": "Private equity",
+        "stage": [
+          "Buyout / Control"
+        ],
+        "ticket": "Majority or 20–25% with con…",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "SaaS & Enterprise Tech",
+          "Deep…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Iron Pillar",
+        "type": "Venture capital",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth"
+        ],
+        "ticket": "$250K–3M (team note)",
+        "sectors": [
+          "D2C & Consumer",
+          "Deep Tech",
+          "SaaS & Enterprise Tech"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Kedaara Capital",
+        "type": "Private equity",
+        "stage": [
+          "Growth",
+          "Buyout / Control"
+        ],
+        "ticket": "$60–70M+",
+        "sectors": [
+          "Sector-agnostic",
+          "D2C & Consumer",
+          "Healthcare & Life Scienc…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Malpani Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Growth"
+        ],
+        "ticket": "₹3–10 Cr first cheque (CCPS)",
+        "sectors": [
+          "Sector-agnostic"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Multiples Alternate Asset Manag…",
+        "type": "Private equity",
+        "stage": [
+          "Growth",
+          "Buyout / Control"
+        ],
+        "ticket": "$35–200M (sweet spot $50–90…",
+        "sectors": [
+          "D2C & Consumer",
+          "Healthcare & Life Sciences",
+          "Fintech & Fin…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Hari"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Neon VC",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed"
+        ],
+        "ticket": "$100K–500K",
+        "sectors": [
+          "SaaS & Enterprise Tech",
+          "AI"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "OceansGled",
+        "type": "Venture capital",
+        "stage": [
+          "Early (Series A–B)"
+        ],
+        "ticket": "Min $10M",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "AI",
+          "Deep Tech",
+          "Education"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Panthera Growth Partners",
+        "type": "Private equity",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth"
+        ],
+        "ticket": "$15–25M; secondaries up to…",
+        "sectors": [
+          "Fintech & Financial Services",
+          "Climate, Energy & EV",
+          "D2C &…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "PedalStart",
+        "type": "Accelerator / studio",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "~$150K",
+        "sectors": [
+          "Sector-agnostic",
+          "D2C & Consumer"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Premji Invest",
+        "type": "Family office",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth",
+          "Lat…"
+        ],
+        "ticket": "$30–70M",
+        "sectors": [
+          "Sector-agnostic",
+          "Healthcare & Life Sciences",
+          "SaaS & Enter…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri",
+          "Karthik"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "SBI Ventures ( Neev Fund)",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "Starts ~₹50 Cr",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Deep Tech",
+          "Climate, Energy &…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Sprout Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "₹3–5 Cr first cheque",
+        "sectors": [
+          "D2C & Consumer"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Karishma",
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Sun Icon Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$100K–500K",
+        "sectors": [
+          "Sector-agnostic"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Swishin Ventures",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed"
+        ],
+        "ticket": "₹1–4 Cr",
+        "sectors": [
+          "D2C & Consumer",
+          "Healthcare & Life Sciences",
+          "Fintech & Fin…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Transition VC",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "₹20–50 Cr (site)",
+        "sectors": [
+          "Manufacturing & Industrials",
+          "Deep Tech",
+          "Semiconductors ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Unicorn IVC",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "₹10–15 Cr avg (Fund III)",
+        "sectors": [
+          "Sector-agnostic",
+          "Healthcare & Life Sciences",
+          "Defence & Ae…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Unitus Capital",
+        "type": "Investment bank / adv…",
+        "stage": [
+          "Early (Series A–B)",
+          "Debt"
+        ],
+        "ticket": "UC Empower $5–10M; IB: debt…",
+        "sectors": [
+          "Sector-agnostic",
+          "Fintech & Financial Services",
+          "Climate, E…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Vystra Capital",
+        "type": "Search fund / acquirer",
+        "stage": [
+          "Buyout / Control"
+        ],
+        "ticket": "Buys whole company: revenue…",
+        "sectors": [
+          "Manufacturing & Industrials",
+          "IT Services & Staffing"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Gopalakrishnan"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "WestBridge Capital",
+        "type": "Private equity",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth",
+          "Lat…"
+        ],
+        "ticket": "$10–500M (site); software m…",
+        "sectors": [
+          "Sector-agnostic",
+          "AI",
+          "SaaS & Enterprise Tech"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Zephyr Peacock India",
+        "type": "Private equity",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "$3–5M, up to $8M",
+        "sectors": [
+          "D2C & Consumer",
+          "Manufacturing & Industrials",
+          "Semiconducto…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "A91 Partners",
+        "type": "Private equity",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth"
+        ],
+        "ticket": "~₹5–250 Cr (est.)",
+        "sectors": [
+          "D2C & Consumer",
+          "Fintech & Financial Services",
+          "SaaS & Ente…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Aavishkaar Capital",
+        "type": "Venture capital",
+        "stage": [
+          "Early (Series A–B)"
+        ],
+        "ticket": "~₹5–60 Cr (est.)",
+        "sectors": [
+          "AI",
+          "Fintech & Financial Services",
+          "D2C & Consumer"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri",
+          "Karthik"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "AIS & Co",
+        "type": "Investment bank / adv…",
+        "stage": [],
+        "ticket": null,
+        "sectors": [
+          "Sector-agnostic"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Alaya Capital",
+        "type": "Venture capital",
+        "stage": [
+          "Early (Series A–B)"
+        ],
+        "ticket": "~₹5–60 Cr (est.)",
+        "sectors": [
+          "Sector-agnostic"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Alkemi Growth Capital",
+        "type": "Venture capital",
+        "stage": [
+          "Early (Series A–B)",
+          "Growth"
+        ],
+        "ticket": "~₹5–250 Cr (est.)",
+        "sectors": [
+          "Sector-agnostic",
+          "D2C & Consumer",
+          "Healthcare & Life Scienc…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Anicut Capital",
+        "type": "Private equity",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "~₹40–250 Cr (est.)",
+        "sectors": [
+          "Sector-agnostic",
+          "Fintech & Financial Services"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Arthashray",
+        "type": "Investment bank / adv…",
+        "stage": [
+          "Growth"
+        ],
+        "ticket": null,
+        "sectors": [
+          "Sector-agnostic"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Avaana Capital",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "~₹0.5–60 Cr (est.)",
+        "sectors": [
+          "Healthcare & Life Sciences",
+          "Manufacturing & Industrials ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Sri",
+          "Karishma"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Bajaj Finserv Ventures",
+        "type": "Corporate VC",
+        "stage": [],
+        "ticket": null,
+        "sectors": [
+          "Sector-agnostic",
+          "SaaS & Enterprise Tech",
+          "Climate, Energy…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Suraj"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "BEENEXT",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "~₹0.5–60 Cr (est.)",
+        "sectors": [
+          "Sector-agnostic",
+          "Fintech & Financial Services",
+          "SaaS & Ent…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Bluehill.VC",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed"
+        ],
+        "ticket": "~₹0.5–8 Cr (est.)",
+        "sectors": [
+          "Manufacturing & Industrials",
+          "Defence & Aerospace",
+          "IoT & R…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Pavithra"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Cactus Partners",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "~₹5–60 Cr (est.)",
+        "sectors": [
+          "D2C & Consumer",
+          "Manufacturing & Industrials"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Vijay",
+          "Oviyaa"
+        ],
+        "status_key": "met"
+      },
+      {
+        "investor": "Capital A",
+        "type": "Venture capital",
+        "stage": [
+          "Pre-seed / Seed",
+          "Early (Series A…"
+        ],
+        "ticket": "~₹0.5–60 Cr (est.)",
+        "sectors": [
+          "Manufacturing & Industrials",
+          "Deep Tech",
+          "Semiconductors ·…"
+        ],
+        "status": "Interested – met",
+        "owners": [
+          "Sri",
+          "Vijay",
+          "Karishma"
+        ],
+        "status_key": "met"
+      }
+    ],
+    "title": "Investors in the Current View",
+    "view": "All investors",
+    "footnote": "Showing the top 52 of 264 investors in this view; see the dashboard for the rest."
+  }
+}</script>
+<script>
+const IMG={"Picture 2": "data:image/png;base64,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", "Picture 6": "data:image/png;base64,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"};
+const D=JSON.parse(document.getElementById('deck-data').textContent);
+const LEG=D.meta.status_legend;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dash=v=>v==null||v===''?'<span class="ellip">—</span>':esc(v);
+const status=(txt,key)=>`<span class="pill"><span class="dot" style="background:var(--${key})"></span>${esc(txt||LEG[key])}</span>`;
+const tags=a=>(a||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+const chev=`<img src="${IMG['Picture 2']}" alt="">`;
+const head=(id,t,sub,h='h2')=>`<section id="${id}"><div class="ttl">${chev}<div><${h}>${esc(t)}</${h}>${sub?`<p>${esc(sub)}</p>`:''}</div></div>`;
+document.getElementById('wm').src=IMG['Picture 6'];document.getElementById('wm2').src=IMG['Picture 6'];
+document.getElementById('src').textContent=`Converted from ${D.meta.source_file} (${D.meta.slide_count} slides). Data: investor-update-2026-12-18.json`;
+
+/* Generic table: cols = [{k,label,num,render,sortVal}] */
+const TABLES=[];
+function table(id,rows,cols,{filters}={}){
+  const st={rows,cols,sortK:null,dir:1,filter:null,el:null,id};
+  TABLES.push(st);
+  const f=filters?`<div class="tools">${filters.opts.map(o=>`<button class="chip" data-t="${id}" data-f="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}<span class="count" id="${id}-n"></span></div>`:`<div class="tools"><span class="count" id="${id}-n"></span></div>`;
+  st.filterKey=filters&&filters.key;
+  return f+`<div class="tbl"><table id="${id}"><thead><tr>${cols.map(c=>`<th class="${c.num?'num':''}" data-k="${c.k}">${esc(c.label)}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`;
+}
+function textOf(r){return JSON.stringify(r).toLowerCase()}
+function draw(st){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  let rs=st.rows.filter(r=>(!q||textOf(r).includes(q))&&(!st.filter||r[st.filterKey]===st.filter));
+  if(st.sortK){const c=st.cols.find(c=>c.k===st.sortK);const v=r=>c.sortVal?c.sortVal(r):r[c.k];
+    rs=[...rs].sort((a,b)=>{const x=v(a),y=v(b);if(x==null)return 1;if(y==null)return -1;return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y)))*st.dir});}
+  document.querySelector(`#${st.id} tbody`).innerHTML=rs.map(r=>`<tr>${st.cols.map(c=>`<td class="${c.num?'num':''}">${c.render?c.render(r):dash(r[c.k])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${st.cols.length}" class="ellip">No matches</td></tr>`;
+  document.getElementById(st.id+'-n').textContent=`${rs.length} of ${st.rows.length} shown`;
+}
+
+const S=D.summary, maxSec=Math.max(...S.by_sector.map(s=>s.investors));
+let h=head('summary',D.meta.title,D.meta.subtitle,'h1')+
+`<div class="kpis">${S.kpis.map(k=>`<div class="kpi"><b>${k.value}</b><span>${esc(k.label)}</span></div>`).join('')}</div>
+<div class="grid3">
+ <div class="card"><h3>BY VIEW</h3><table class="mini"><thead><tr><th>View</th><th class="num">Investors</th><th class="num">Met</th></tr></thead><tbody>${S.by_view.map(r=>`<tr><td>${esc(r.view)}</td><td class="num">${r.investors}</td><td class="num">${r.met}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>BY S&amp;L OWNER</h3><table class="mini"><thead><tr><th>Owner</th><th class="num">Investors</th><th class="num">Met</th><th class="num">Overdue</th></tr></thead><tbody>${S.by_owner.map(r=>`<tr><td>${esc(r.owner)}</td><td class="num">${r.investors}</td><td class="num">${r.met}</td><td class="num">${r.overdue}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>COVERAGE BY SECTOR</h3>${S.by_sector.map(s=>`<div class="bar"><span>${esc(s.sector)}</span><i><em style="width:${(s.investors/maxSec*100).toFixed(1)}%"></em></i><b>${s.investors}</b></div>`).join('')}</div>
+</div><p class="foot">${esc(S.footnote)}</p></section>`;
+
+const SL=D.sell_side_leads;
+h+=head('sell',SL.title,SL.subtitle)+table('t-sell',SL.rows,[
+ {k:'investor',label:'Investor',render:r=>`<b>${esc(r.investor)}</b>`},
+ {k:'signal',label:'Signal',render:r=>`<span class="sig-${r.signal}">● ${esc(r.signal)}</span>`,sortVal:r=>r.signal==='High'?0:1},
+ {k:'evidence',label:'Evidence'},
+ {k:'live_india_cos',label:'Live India cos',num:1},
+ {k:'ma_exits',label:'M&A exits',num:1},
+ {k:'status',label:'S&L status',render:r=>status(r.status,r.status_key)},
+ {k:'owners',label:'Owner',render:r=>esc(r.owners.join(', ')),sortVal:r=>r.owners[0]}
+],{filters:{key:'signal',opts:['High','Medium']}})+`<p class="foot">${esc(SL.footnote)}</p></section>`;
+
+const BU=D.buyer_universe;
+h+=head('buyers',BU.title,BU.subtitle)+table('t-buy',BU.rows,[
+ {k:'investor',label:'Investor',render:r=>`<b>${esc(r.investor)}</b>`},
+ {k:'buyer_role',label:'Buyer role'},{k:'what_they_buy',label:'What they buy'},{k:'ticket',label:'Ticket'},
+ {k:'status',label:'S&L status',render:r=>status(r.status,r.status_key)}
+],{filters:{key:'status',opts:['Interested – met','Interested','Interested – unresponsive','Not interested','No response']}})+`</section>`;
+
+const LM=D.live_mandates;
+h+=head('mandates',LM.title,LM.subtitle)+`<div class="mandates">${LM.mandates.map(m=>`<div class="card mandate"><h4>${esc(m.company)}</h4><div class="ask">${esc(m.ask)} · ${esc(m.sector)}</div><ul>${m.top_matches.map(i=>`<li><span>${status(i.investor,i.status_key)}</span><span>${dash(i.ticket)}</span></li>`).join('')}</ul><div class="tot">${m.total_matching_investors} matching investors in total</div></div>`).join('')}</div>
+<div class="legend">${['met','interested','unresponsive','no_status'].map(k=>status(k==='met'?'Met S&L':k==='unresponsive'?'Interested but unresponsive':k==='no_status'?'No status yet':LEG[k],k)).join('')}</div></section>`;
+
+const FU=D.follow_ups;
+h+=head('follow',FU.title,FU.subtitle)+table('t-fu',FU.rows,[
+ {k:'owner',label:'Owner'},{k:'investor',label:'Investor',render:r=>`<b>${esc(r.investor)}</b>`},
+ {k:'status',label:'Status',render:r=>status(r.status,r.status_key)},
+ {k:'last_action',label:'Last action'},{k:'days_since',label:'Days',num:1},{k:'next_action',label:'Next action'}
+],{filters:{key:'owner',opts:[...new Set(FU.rows.map(r=>r.owner))]}})+`<p class="foot">${esc(FU.footnote)}</p></section>`;
+
+const IV=D.investors_in_view;
+h+=head('investors',IV.title,'View: '+IV.view)+table('t-inv',IV.rows,[
+ {k:'investor',label:'Investor',render:r=>`<b>${esc(r.investor)}</b>`},{k:'type',label:'Type'},
+ {k:'stage',label:'Stage',render:r=>tags(r.stage),sortVal:r=>r.stage[0]},{k:'ticket',label:'Ticket'},
+ {k:'sectors',label:'Sectors',render:r=>tags(r.sectors),sortVal:r=>r.sectors[0]},
+ {k:'status',label:'S&L status',render:r=>status(r.status,r.status_key)},
+ {k:'owners',label:'Owner',render:r=>esc(r.owners.join(', ')),sortVal:r=>r.owners[0]}
+])+`<p class="foot">${esc(IV.footnote)} ${esc(D.meta.note)}</p></section>`;
+
+document.getElementById('app').innerHTML=h;
+TABLES.forEach(draw);
+document.getElementById('q').addEventListener('input',()=>TABLES.forEach(draw));
+document.addEventListener('click',e=>{
+  const th=e.target.closest('.tbl th');
+  if(th){const st=TABLES.find(t=>t.id===th.closest('table').id);const k=th.dataset.k;
+    st.dir=st.sortK===k?-st.dir:(st.cols.find(c=>c.k===k).num?-1:1);st.sortK=k;
+    th.parentNode.querySelectorAll('th').forEach(x=>x.removeAttribute('data-dir'));th.dataset.dir=st.dir>0?'asc':'desc';draw(st);return;}
+  const b=e.target.closest('.chip');
+  if(b){const st=TABLES.find(t=>t.id===b.dataset.t);const on=b.getAttribute('aria-pressed')!=='true';
+    document.querySelectorAll(`.chip[data-t="${st.id}"]`).forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed',on);st.filter=on?b.dataset.f:null;draw(st);}
+});
+</script>
+</body>
+</html>
