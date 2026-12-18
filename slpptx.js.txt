@@ -1,0 +1,343 @@
+/* Minimal PowerPoint (.pptx) writer + the S&L weekly investor deck.
+   No dependencies. House style follows the S&L Pulse template:
+   warm-white slides, red chevron + slate title, Lato, white cards, navy table headers,
+   Sett & Lucas wordmark bottom-left, page number bottom-right. */
+(function (G) {
+  G.SL_IMG={logo:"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",chev:"iVBORw0KGgoAAAANSUhEUgAAAIoAAACWCAYAAAABkxCEAAAXvUlEQVR42u1daZScZZV+7n2/6n1JIkk63bUkne7qEMOZcXDEPWTGwWX06Bwn6OiM/hjxMC5z1OPx6IxORAgkYQQkIAJ6cEFg6EExTEBFCI1AIgTZ2/SSpZZ0ZzEh6b26vvfe+fFVdYoGQkKS7q+qvvfknPxIp6q66qn7Ps+997mXFKBUOFxlTd1fhrLZdHhgZwoAFDAEWAQnOABIASJAe5va5tdW0MdVOduS6rmRAFWAAYAACd6q4EAByv+dirR/Ix1t2/bnyLIL8v9+J2DyPxOcACyUB8PecNsnDsY6Rg9EO365M9x6TsHPBIAJzhQYHADY3bz0bfujHUcPxOI2FW3/bjLc3nLsZ1ab4J0KDrbkwJKItC0djMb77JLlOhDtSO+LxL/8WDhcnY9AdwIBYMqFzB4PLKsAd9fis2OV4t4zxzjnTIjAVX0uq1gbTvX+Tw4wAeEtZ6AUSuS+5qWRGsdsriI6JwugEoQM7IMKvmxRomdL/mcBCAEavK2ld/g1UGTvBEz7wM6Uq/S+CdXnQwCGxWYryfwNFA8OROI/3xNtW06AJUC3YKUTEN4yiyj5swZwLgHcva3Lo+y6D1YyLx2xNstEoXpmDIuMstL1487kVUt3794fJOzKFCiFH/zuRfFl1SH8zhC1jKsKAWpApp4JoyIJhf73obrQTSu6uydzkYUC/lLiV8/0a0ix2iwZ7N2Rgf2wqL5YQcQAyEL1iFjLRLFadjbOH3Uf2xeJf5gAJUAU4DUn8VzBKeKIckwNrXRWocvd3RJ/f42DTaJELpQJIAGUoFJDxgCKjOr9ClzSkux9NCC8ZQaU3AfuEOCmou2frWNz45iIzcnkfClAAKCOmcdEoMBPJ126vHWgpycPtvPRZQPAlDhQANAWwKwC3FSkfX2jMV8bEnGRS9QVAMoSYOqZMSoypIRrX7TO1SvS3YcDwlseQMkVElcz0CnpSHxTg+EPDom1BJqerVUFxAGZWiaMqe4UwZU9qZ4frQLcgPCWOFDyWVkCZG88fhbG6fFKxpIxVeFXIK7q/ZFKYlNJjAmRx1WxtinVswnwKtQvAHpJAJjSA4r3Aa82F6LT7mnueHu1gweEtMJVEL3KY0tOCdUSG4EiI3KfGFwS2dP3h4DwljBQCutCyWj7FxvZXDss1gXIeY1oJABQz8wjIhbAj6zKhliqf2eBurIIAFM6QMnzFUKnTUXbNzWw+dARsWJAfAL/1zJg6tlgVOwhBb63nzIb35RIHAkIb4kBpaCKrMlIxyIH+qTDtHBSFXQCz5HjL9YhduqIMCrSq6RXLEr0/bigAy8gvCiCzOwJIE4AcCzVMzCp+jkDyn+wegL/lwjkuKp6RMQaong1mVv2xeKP7o8suyCf4Q1aMksgouQfTLDaEDptItJ+61xjPnlUxNJJNjipl/ZHHTG7UGRUNhmY7zQndzwZEN4SAErhFXQgtnyhq+7TDtGCE72CXom/AOB6Zhq1NgvCzcTZDc179iQKSXTwMRYhUAoJ6J5o/J8biX42oiJ0AsT2tQkvY0zkgCquPjThXLfiYPdIQHiLjKO8YqU52XvrsMpv69mwQu0pPJ4RQI+KdUG0oNaYK+ZXu1v3xTo+kX++NQBrUKEurohSmLVNx9reFFKz1UJDFq+eiDuJx1VApZrYGBAyKg9blctaUv33A16Gd3XAX4oHKPkP7ULAJiJt184zzhePvA5i+1oJu1pinoRiUvQX1uqlSwb6ng4Ib5EBJU9sd7a2zq/Ommcc5oWvl9i+FuFtYKYR0Qwg388ic+XiZHIw4C8+5yjTcyttu3YdsISrqokIUDnNz2EIoCERC2hlHZsvV1Hl9n2R+Jd2x2JVHl8KPEi+jiiFvuYdHR119WPyTCXz4glVpTMA0jx/qSA21cQYF3lWgMsWJXs6Aw+Sz4FSGP7TkbaL64xzw5BY4VOQyycGGEg1sWEAGdgHXPDaSOBB8j1QvOcJh6vSVP1UFXP8TEWVVyK8dcw8LgJR/bmoWRdN73g+AIyPOEoBGhUAUzo97hBtrPS4is7A8zIBPCJiBUCDMZ80LNsGIu3rdy5ZsjBvWtOAv/gDKLkjCtCY4956VCRVScyYIa6Ql+S5ulNtnXG+VmtDTwyG459/fvnyioDw+ggo+aiydNeuo1D9QRUR6QxElemAsYAeFdcSUaTG4evOGrHb9oXjHyFAL/QAE3iQZoujTOcqieiyJkel2zDNcT2uQrMwB0YBSA2xARSTqr/Niq6NpvseDvjL7F49U1FlcXLHoLLeVUsEzJJU9XpgYMZUZExVqpgvMExde6PxW3Y2L4tP4y8URJSZ/yYbAuxguP0tYNpqc91rmP1JUzkPksGYtUeFsdFa5+po4EGa+YhyrLIMbkr3bXchj9QS5dPws/2NMQpgWFwXTI31xN+sNPaJvdH4Z9Z46snm5txxAJQZfF4vO0q3EhH5JbR7L8JryTwq1hLQWsd88+ejHY+mIx0fKjTdl1tLJs3WBEoCdHdseZOjbneIaG52lkjtcfW8x6m0lpjFq1D/n7CsjST6t5Ub4eVZQqcq1vCSRPc+Ir23mkj9eP8zQAzwmIqMq2qt4Q+S0iMDkfhNiWh76zHCu7rkCe8s3rfdlHMm3+Gqv+9+ApgBGhaxBDJ1xlxUAXpiINrxzd55bQ2ETosSz/DSbA5AJq9XpbHSdZ6vIApnfHj9vFL+haDWEDu1RBgT7VOSyws8SCVZoeZZRKgqVpulu3YdBfBgFZHSKfTVzmT+5RjhFWsI7dVkbjkQ6XjkQEv8/eRxlpLzILE/vqW0ybt+iIsoFBMBZkJVhkTEYXoHOXRvOtp+dzIc/+sLCxJ2pQCYWf1gvo1OBQCu0q4xlYMhEGuRKYgcf+FRFZlQ1Xo2H3YIj6Rj8Y19zUsjx8aqwgk4yilFkzVMuERSkfg9DYY/OPwKk5tQXLsEpjxIoyL7Bbj6xfEXr19x8OCI56QszgyvD0L9Qx75I3r4JU1OxfvNy3uQLBEtrGdeN79m7rZ9sY5PaBF7kPxQY/GmNkWX/hXB2S7QkiGAhS2ZBsCkypYs9PJwsu93QHF5kPwAFCJA9y46t8aGhp+uJmqfKAKZ/LpaMnMepKzI/6rQpZG9vc8WS4aXfYBUVaw2LYNPjpHoU1XEKLUq7VRLpoqdVNV6Y/7RONiWjrZfnYh0NE/L8AZAefVzgABAGdut1/RGQElmN6c8SKqobmDzpRB0ezoW/8pj4XA1odO3LZnkk9Cc4ynxdzhEj+TchCjxTWsFHiTChOgzFljrVw8S++d9A0YnpXdS9WDoGBFECddOiEBmMpfhZaK/qCS6c38sfv9gS8f5+QyvXxJ27JewpgA9/a7+w6TaW8lcNm6+fIZ3XEVGVaSC+D0wuiUdid824KM9SL6JKA9hpbmwE1aJ+h0POgqUVWPQlAfJAqg3/E8K2jYQbb+iv7V1wSp0ubPpQWL/3d36glWFN9MY5djEbADAGxfP9fXsfL3OdR5PR+Of345zQ7PVkukboBxElxdBRJ7NQlHu05MIZCxUX/Q8SLF65usi0dGtg9NaMtfMnNvTN2zWm9DU3NHBIe0WDUxYmDYW3vMgAZMqv8kAly6ewT1I7C/FCHCNPWxFD3o8JRhPkW/JPOZBEqlifm8IeCQVjf94V3NHx0x4kHz3rR3obzxChHQosOgdl/AqgEY2n64yum0w1vGd7uZlb8hltM8I4WUfvQmqAL8ZT2ZVaTBEFAy8Ob4HyfNQM82pI/rW3JA+PhiN/+uZ8iD5K6KsXMm5F3WA89mV4Bw3Yeeq6otirQFaq5l/+G/Rjq0DsfYPnG4Pkq+A8lCX97clPWBRvhL5ZAHDIJPJtWSGiN4SAm/eG4lvHlzcfl4uw3vKLZm+Asr5WOBVBJX3iQKBOfzkWzILPEgfsEKPDUTiNw1G40tOdWiQz8hsZ87qI/sDcnI6PEjgOmMuAujxvbH2//A8SF4Lx8kChv0HE4CUjgo0CCen3pIJb2gQzqons7ahjp/YH2n/VOGwgBMlvL4CyuocexU2I1oC/bN+KLYSyGSnPEgUr2TzkwPRjt/n9iCdsAfJl9lPYXc40DtnyIOkIg7RO4n1NwOR+C8GosvOPREPki+B4rh21J7mUejBeakHKeMR3n8A5LF0JH5tqqUtfDzC69OIwuKihNrx/Znh9VoygYoGY74YMvzEYDT+tcGFC2tfifD6EiiVRMpBVnYGPUiuBVFTLfN6rprz+N5w2/Q9SP5KaOUryIloe6tR9BCRk2uJDILLDHmQqoiMAWFSpcsFLg0nex/wXUIrD5TBaHyJVd1BRBW5EnsAlBn0ICmAavIGBmRE72XWr/ry6plUYSVvE3sAkpnHCgGU266WBeiwdR3Xl2ZwhzlkQJwtMcdgEbgZqY7ZTIhgTG0nSK8IJ3uegl+nBiikmoKx9DNqd80PNMyIvS8ruj6a7u8q3OLmz/ESaqqDuvEMGugJyIo+YkHrFiX7Nr+SAc3xWa3Hs5ZabSSH8iPRA8icZoAoVCqJTRWRmRB9NgO7viXZf1vB2BGa3jTmt1oPAMAYnGVAQdvS6bewug4RzWVjRDU9Jvbfu2nivJbEFEhMvuEJ/s7Mrs4v9pkfhJHTOwXKANTAjqOqh4dE1o5m3HMXJfs2rkokJrZgZV5hvuoUCZ9xFG+qgSjOYq8TMggqp2ERRAOzGbUyMSxyi6vy3Viqf+dLbR5d7msqUT/+gsRYaEAgaNBpcIpSd1wEQ9a9Q9VcHk31PDfNB3TCc2gcH/1yBHRJziXXnO+ZDWDy+qSuhSKjsllV10dS/b8HvFFgL3gc5KQHFTk+K1KJYnlFWt0mN4glJwsQrZ6q0+jDRLquKdF73zSp+7onWfnu6hlsq2hEJtvkek0GAVZOQOpWEZtKIoyLPJMVWbco3XfH8aQuiry52iOy7vg8QzQ/m3OYBnB4VYDYvNS10F2jVj73xwo5rwAkryp1izqi5JNt1rod1eyYMVWhACgvw4hCxYBMHRszInJ4SHC9Wv5eeGDHIQ8gqw2h057ugYnsnwzKSvJeEL/R5BK0AS5eKnUBUAMbo4qJo9ZenyE6tyXV81/hgR2HtgCO12DUeUYmavqIo+TMX0TLDBFIA2lcKHXrmc2IiA5buX1SdEPr3r5npkld90y+Dsc//KRTtgCOKto9flLeyni61B21shnMa8PJHVunTb2ekZm8jl8GoxCgB6LL5k+qLM+I5Lvdylbq1hAbBjCp2mVF17Wke399uqRukUcUaAZydhVT40QZNizly/6VRKaSCBNWnxLCFQVzZ0+b1C1iMuuNu4DqeRUor7koOanrhoiokdmIav+o1YsPpsxbC0ByWqVuEUeUBfm55ueWUTFQFRADmDp2nFGxh0YU14w77sbc+rwzJnWLervGztbWxgrXPFtJHM2U+NWTr+rmlj+NicoPJ7Ohq1r3/SkBAFsA5/yca88vr9nxCz+pdOmNIQ8kJdt5n8uFcE7qYtjaW0V5QzTd/9xMSt0iBcpKBroExKuqiDCpYgEypSh164jNJBRjKvcAtC6c6n3s9Zb9yxAoXaIApQXvKrXG+7yZqpaYKbcBTKGXN+c2gM2W1C06jpLnJ8lwewsR/mSI68WbgU+lYs+sIEZG7XZVWrcw2XOXH6Ru0cnjh7DSeGl7/G2dMfUWKsUMkulS11XtGxf97PzFi962MNlzF/lE6hbd1XMwJ4tB+Hs+9uZxsUYQAzL1bJwRsfuGVa8ZHZEb4od7h5DckQeILdY1eDTb1066edkb1Eh3iLEgq8VnSC+UusMiY4DePO7Kd9sHdqbyuRCgU4p9ELczu9dOl0vsvrfWOAtGRIqq/2Sa1JURkVtdyPrFyf7ulyqZzpJYpOnM3kzZ8wXogmX6OAPKuSnLRaJkqJ7ZTKpiVGQTyK5rSezcWixSt2iunqllk4uWRzXkdjOoVnwemQulLqBwgQdV7LqmVP/9flwWWSoRxeuPddyPNjLXHhVryadJtpdKXcKE6hNq9fKmdO/dxSp1i0UeEwB5fvnyCgI+nVX16sU+bWCuyEldq9ozJvKZ7y9uentTuvdugtc8VIxStyiunrxM3Btp+7sKNr8dV1X21yayKalbx4QRtQOifM3wKH5w9qGe4cLfAWV0nNna9KVEF1UQIaNqfdRpZ9mTumZYZGTE6g0ZnrxqSTKxr5SJqu8iSp7EplrObjfGPq1E1eKDanGB1KURsQLCLRk2G5bu3tE7Uzv7goiCl3t3yLifq2NTMyTWJZDjB6mbEcWwa3/lGl23JNG/rdwjyKwBJacOJBHpaAb002OiqiBDPpC6E2ofsMC6SPpYVffbRVLVLcGIspoJnTZJelEj89wjsyCJC6VuCISM6h9ckvUtib5flpPU9S1HyU8W3Nu8bB6MfS7E3JRV1ZmS57mxVFJBbKqJMK7abUU23Jjq+9klueunE+ALgwgy6xGFCJCkI1+Yw86io+LOSDRRQAlqHbBTy2xGRdJDVq45kjly44qDB0emSd0AJLMZUfLR5GB0WdMk5HmHaG52BpROXuo2sMGI2CMW+H7GZK9dunv3/oIOdwk8zj6JKA8BvApwEypfmWd43pnmJtOquu4RsT8ll9eHB6ZL3c4ggvglouSjyYHw8qXC7h9BqHW9HbV0BqUuZUThqv4CLJeFE/1PBbkQ+L3Ws5oI0AnKrqthrnfPgF9HARFAaoi5logmVO53oe8Jp3o/Gk70P6UA57eLByDxYUTJk8SBWPx9IdB9GdXT2uZ4bEQ3GceTuttUdV1TqvdXgdQtEo6Sk5vYHYtVieoGJvZmPJ52qctmXOQFq3bDglTfz3IRg+7MRZCAqPo8ouSjSSLS9vU5xrli6DQQ2DxAHGJTS4QxkaRVumrQHbr5zYODY+Va1S1aoExt8QovWwGWrSDUnCqBVahlr8MdI2IPK9H1lLEbm/f1HwykbhECJccL+KGVK6lt1+AD9YbfPXwK0SQndU0DM0ZEXAA/ygLrFyd7dwdKprg5iiHA3bNz4KuNjnn3621xVO/DR34b1YjYThdmfSy548mgqlvkESV/5STDy1aEWLYSoSZ7kldOvqpbl9tGlVW5D8RXLkr0bCnMywQRpEgjSn58YzL81mrmQ7dUkqkbUSt8ggP7cptIpZrYOARMqjw2KbQ+nOrbVA4d7iiHhBtNtRBAlA5d2cjmzSMqlkF8og3MVUTUyMaIynMTIv+yINH7znCqZ5N6UteQd80EICnmq2cLVjqr0OUmIvGP1TPfMaZicwCk15C61iF2aokxJnaPBV1tZfTmaDo9HkjdEgPKVEd9LL7MAI8CNHdSFXxckKjNjejGqMifFXrdUBbXLxvs/XMgdUuQo6zxooa8GIvNGVO9s4J43oiq8KtcZ8e2URkzYiUzYu1NGaarliR697x0bllQ1S0ZoHjkdTUBnRjVilsa2JxzRMQyXj4z6aXbqBTDYjvBekXLy6u6bvBxlBZQ6CGsNKvQ6SYi8SvnMX/kiIjL0x5r+ojuCZHfQPTycLrv4SAXUgYcZQvgrALcRKTt4gZ2bhhTsVpAXgulriFgwuqjyrq2+eXbqAIVU6pAUcAhwE1E4h+rZrrNVYX1Svn0shHdos8qYX1Toue2oOxfRnkUxUqHADcVi7+/mugnLkDuFNAKRnQDu8dEvtBNE+cVgKRszNxlHVE8kHS5e6Idb68G7lVC46S3oUs9qcsYFXuQgI2T4lwfTXcfLrimgr6QcgBK/rrZ1dJ+Xq2he4ho/oRIlolCUyO6oTdnsvaqpYO7kvkk3PnoCloPywUoxyJJ6ztqELpbCGdNqroNzM6YKET1dgO7dlFq5wtB2b9MgZIHSaql4/wKR+8S0DzHG1uPLHSziq5vSfX9PgBIGQMln5rfHY6/r5pwe7XhOVlVuKpdCr5yUXLH5kDqonwTbvkONa/ftf1TNUw/qSHGkNinQLxhUbLnjkDqouy3YU5J5X3R+LfcJcv1YKyjPx1pu7i3ra2yMNoE71aZnjtzH/52nBvaG43fvj8aHxqMtH/jqVhszjGArA4AEnAUYDDcusJlc7mCDo+L/mdHum+vX7dRBWcWgKJY6QxEB88T1Qtcll8vefkE5gAgwQGS4eVtu1razyvkIMEK8+BMP/8PAT2vGHaTCeEAAAAASUVORK5CYII="};
+
+
+  /* tiny synchronous ZIP writer (stored entries) — enough for a valid .pptx */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const b64bytes = (b64) => { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  function MiniZip() { this.entries = []; }
+  MiniZip.prototype.file = function (name, data, opt) {
+    const bytes = opt && opt.base64 ? b64bytes(data) : (typeof data === 'string' ? new TextEncoder().encode(data) : data);
+    this.entries.push({ name: new TextEncoder().encode(name), bytes });
+  };
+  MiniZip.prototype.generate = function () {
+    const parts = [], central = []; let off = 0;
+    const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+    const TIME = 0, DATE = ((2026 - 1980) << 9) | (1 << 5) | 1;
+    this.entries.forEach((e) => {
+      const crc = crc32(e.bytes), n = e.bytes.length;
+      const head = new Uint8Array([].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(TIME), u16(DATE), u32(crc), u32(n), u32(n), u16(e.name.length), u16(0)));
+      parts.push(head, e.name, e.bytes);
+      central.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(TIME), u16(DATE), u32(crc), u32(n), u32(n), u16(e.name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), e.name);
+      off += head.length + e.name.length + n;
+    });
+    const cdSize = central.reduce((a, b) => a + b.length, 0);
+    const end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(this.entries.length), u16(this.entries.length), u32(cdSize), u32(off), u16(0)));
+    const all = parts.concat(central, [end]); const total = all.reduce((a, b) => a + b.length, 0);
+    const out = new Uint8Array(total); let p = 0; all.forEach((b) => { out.set(b, p); p += b.length; });
+    return out;
+  };
+  const EMU = 914400, SW = 13.333, SH = 7.5;
+  const E = (v) => Math.round(v * EMU);
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+  const HDR = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const FONT = 'Lato';
+
+  function runXml(r, base) {
+    const o = Object.assign({}, base || {}, r.options || {});
+    const sz = Math.round((o.fontSize || 12) * 100);
+    let a = `<a:rPr lang="en-US" sz="${sz}"${o.bold ? ' b="1"' : ''}${o.italic ? ' i="1"' : ''}${o.charSpacing ? ` spc="${Math.round(o.charSpacing * 100)}"` : ''} dirty="0">`;
+    a += `<a:solidFill><a:srgbClr val="${o.color || '25313D'}"/></a:solidFill><a:latin typeface="${o.fontFace || FONT}"/><a:cs typeface="${o.fontFace || FONT}"/></a:rPr>`;
+    return `<a:r>${a}<a:t>${esc(r.text)}</a:t></a:r>`;
+  }
+  // text: string | [{text, options:{breakLine,...}}]
+  function parasXml(text, o) {
+    const runs = Array.isArray(text) ? text : [{ text: String(text == null ? '' : text) }];
+    const paras = [[]];
+    runs.forEach((r) => {
+      const parts = String(r.text).split('\n');
+      parts.forEach((pt, i) => { if (i) paras.push([]); paras[paras.length - 1].push({ text: pt, options: r.options }); });
+      if (r.options && r.options.breakLine) paras.push([]);
+    });
+    if (paras.length > 1 && !paras[paras.length - 1].length) paras.pop();
+    const algn = { left: 'l', center: 'ctr', right: 'r' }[o.align || 'left'];
+    const endSz = Math.round((o.fontSize || 12) * 100);
+    return paras.map((p) => {
+      const sb = p[0] && p[0].options && p[0].options.paraSpaceBefore ? `<a:spcBef><a:spcPts val="${Math.round(p[0].options.paraSpaceBefore * 100)}"/></a:spcBef>` : '';
+      return `<a:p><a:pPr algn="${algn}">${sb}</a:pPr>${p.filter((r) => r.text !== '').map((r) => runXml(r, o)).join('')}<a:endParaRPr lang="en-US" sz="${endSz}" dirty="0"/></a:p>`;
+    }).join('');
+  }
+  function lineXml(l) {
+    if (!l) return '<a:ln><a:noFill/></a:ln>';
+    return `<a:ln w="${Math.round((l.width || 0.75) * 12700)}"><a:solidFill><a:srgbClr val="${l.color}"/></a:solidFill></a:ln>`;
+  }
+
+  class Slide {
+    constructor(deck, n) { this.deck = deck; this.n = n; this.items = []; this.rels = []; this.id = 2; this.bg = 'FFFFFF'; }
+    nid() { return this.id++; }
+    shape(kind, o) {
+      const id = this.nid();
+      const geom = kind === 'roundRect' ? `<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val ${Math.round((o.radius || 0.06) / Math.min(o.w, o.h) * 50000)}"/></a:avLst></a:prstGeom>` : kind === 'ellipse' ? '<a:prstGeom prst="ellipse"><a:avLst/></a:prstGeom>' : '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>';
+      const fill = o.fill ? `<a:solidFill><a:srgbClr val="${o.fill}"/></a:solidFill>` : '<a:noFill/>';
+      this.items.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Shape ${id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${E(o.x)}" y="${E(o.y)}"/><a:ext cx="${E(o.w)}" cy="${E(o.h)}"/></a:xfrm>${geom}${fill}${lineXml(o.line)}</p:spPr><p:txBody><a:bodyPr rtlCol="0" anchor="ctr"/><a:lstStyle/><a:p><a:endParaRPr lang="en-US" dirty="0"/></a:p></p:txBody></p:sp>`);
+      return this;
+    }
+    rect(o) { return this.shape('rect', o); }
+    card(o) { return this.shape('roundRect', Object.assign({ fill: 'FFFFFF', line: { color: 'D9E0E8', width: 0.75 }, radius: 0.06 }, o)); }
+    hline(x, y, w, color) { return this.rect({ x, y, w, h: 0.01, fill: color || 'E4E8ED' }); }
+    vline(x, y, h, color) { return this.rect({ x, y, w: 0.01, h, fill: color || 'E4E8ED' }); }
+    text(text, o) {
+      const id = this.nid();
+      const anchor = { top: 't', middle: 'ctr', bottom: 'b' }[o.valign || 'top'];
+      this.items.push(`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Text ${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${E(o.x)}" y="${E(o.y)}"/><a:ext cx="${E(o.w)}" cy="${E(o.h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="${anchor}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${parasXml(text, o)}</p:txBody></p:sp>`);
+      return this;
+    }
+    image(name, o) {
+      const id = this.nid();
+      const rid = 'rId' + (this.rels.length + 2);
+      this.rels.push({ rid, target: '../media/' + name });
+      this.items.push(`<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="Picture ${id}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${E(o.x)}" y="${E(o.y)}"/><a:ext cx="${E(o.w)}" cy="${E(o.h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
+      return this;
+    }
+    // rows: [[cell...]] cell: string | {text, options:{bold,color,fill,align,fontSize}}
+    table(rows, o) {
+      const id = this.nid();
+      const W = o.colW.reduce((a, b) => a + b, 0);
+      const rh = rows.map((_, i) => Array.isArray(o.rowH) ? o.rowH[i] : o.rowH);
+      const H = rh.reduce((a, b) => a + b, 0);
+      const ln = (side, l) => l ? `<a:${side} w="${Math.round((l.width || 0.5) * 12700)}"><a:solidFill><a:srgbClr val="${l.color}"/></a:solidFill></a:${side}>` : `<a:${side} w="0"><a:noFill/></a:${side}>`;
+      let x = `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${id}" name="Table ${id}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="${E(o.x)}" y="${E(o.y)}"/><a:ext cx="${E(W)}" cy="${E(H)}"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr/><a:tblGrid>`;
+      x += o.colW.map((w) => `<a:gridCol w="${E(w)}"/>`).join('') + '</a:tblGrid>';
+      rows.forEach((row, i) => {
+        x += `<a:tr h="${E(rh[i])}">`;
+        row.forEach((c) => {
+          const cell = (c && typeof c === 'object' && !Array.isArray(c)) ? c : { text: c };
+          const co = Object.assign({ fontSize: o.fontSize || 9, color: o.color || '25313D' }, cell.options || {});
+          const fill = co.fill ? `<a:solidFill><a:srgbClr val="${co.fill}"/></a:solidFill>` : '<a:noFill/>';
+          const m = (v) => Math.round(v * 12700);
+          const bottom = co.noLine ? null : (co.line || o.line || { color: 'E4E8ED', width: 0.5 });
+          x += `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>${parasXml(cell.text == null ? '' : cell.text, co)}</a:txBody><a:tcPr marL="${m(5)}" marR="${m(5)}" marT="${m(2)}" marB="${m(2)}" anchor="${co.valign === 'top' ? 't' : 'ctr'}">${ln('lnL')}${ln('lnR')}${ln('lnT')}${ln('lnB', bottom)}${fill}</a:tcPr></a:tc>`;
+        });
+        x += '</a:tr>';
+      });
+      x += '</a:tbl></a:graphicData></a:graphic></p:graphicFrame>';
+      this.items.push(x);
+      return this;
+    }
+    xml() {
+      return HDR + `<p:sld ${NS}><p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${this.bg}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${this.items.join('')}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+    }
+    relsXml() {
+      return HDR + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>' +
+        this.rels.map((r) => `<Relationship Id="${r.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${r.target}"/>`).join('') + '</Relationships>';
+    }
+  }
+
+  const THEME = HDR + `<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="S&amp;L"><a:themeElements><a:clrScheme name="S&amp;L"><a:dk1><a:srgbClr val="000000"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="0C1F33"/></a:dk2><a:lt2><a:srgbClr val="F5F7F9"/></a:lt2><a:accent1><a:srgbClr val="E41E26"/></a:accent1><a:accent2><a:srgbClr val="14385C"/></a:accent2><a:accent3><a:srgbClr val="33515E"/></a:accent3><a:accent4><a:srgbClr val="12994B"/></a:accent4><a:accent5><a:srgbClr val="E3A400"/></a:accent5><a:accent6><a:srgbClr val="6E7A88"/></a:accent6><a:hlink><a:srgbClr val="14385C"/></a:hlink><a:folHlink><a:srgbClr val="6B2FA0"/></a:folHlink></a:clrScheme><a:fontScheme name="S&amp;L"><a:majorFont><a:latin typeface="Lato"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Lato"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Office"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="12700"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>`;
+  const GRP = '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';
+  const LVL = (sz) => `<a:lvl1pPr marL="0" algn="l" defTabSz="914400"><a:defRPr sz="${sz}" kern="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/><a:ea typeface="+mn-ea"/><a:cs typeface="+mn-cs"/></a:defRPr></a:lvl1pPr>`;
+  const MASTER = HDR + `<p:sldMaster ${NS}><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree>${GRP}</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle>${LVL(3200)}</p:titleStyle><p:bodyStyle>${LVL(1800)}</p:bodyStyle><p:otherStyle>${LVL(1800)}</p:otherStyle></p:txStyles></p:sldMaster>`;
+  const LAYOUT = HDR + `<p:sldLayout ${NS} type="blank" preserve="1"><p:cSld name="Blank"><p:spTree>${GRP}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`;
+  const REL = (items) => HDR + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + items.map(([id, t, tg]) => `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${t}" Target="${tg}"/>`).join('') + '</Relationships>';
+
+  class Deck {
+    constructor(title) { this.title = title || 'Presentation'; this.slides = []; this.media = {}; }
+    addSlide() { const s = new Slide(this, this.slides.length + 1); this.slides.push(s); return s; }
+    addMedia(name, b64) { this.media[name] = b64; }
+    async build(type) {
+      const Z = new MiniZip();
+      const n = this.slides.length;
+      const ct = HDR + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+        '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>' +
+        '<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>' +
+        '<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>' +
+        '<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>' +
+        '<Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/>' +
+        '<Override PartName="/ppt/viewProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.viewProps+xml"/>' +
+        '<Override PartName="/ppt/tableStyles.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml"/>' +
+        '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+        '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>' +
+        this.slides.map((s) => `<Override PartName="/ppt/slides/slide${s.n}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join('') + '</Types>';
+      Z.file('[Content_Types].xml', ct);
+      Z.file('_rels/.rels', HDR + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>');
+      const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+      Z.file('docProps/core.xml', HDR + `<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${esc(this.title)}</dc:title><dc:creator>Sett &amp; Lucas</dc:creator><cp:lastModifiedBy>Sett &amp; Lucas</cp:lastModifiedBy><cp:revision>1</cp:revision><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`);
+      Z.file('docProps/app.xml', HDR + `<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><TotalTime>0</TotalTime><Words>0</Words><Application>Microsoft Office PowerPoint</Application><PresentationFormat>Widescreen</PresentationFormat><Paragraphs>0</Paragraphs><Slides>${n}</Slides><Notes>0</Notes><HiddenSlides>0</HiddenSlides><MMClips>0</MMClips><ScaleCrop>false</ScaleCrop><LinksUpToDate>false</LinksUpToDate><SharedDoc>false</SharedDoc><HyperlinksChanged>false</HyperlinksChanged><AppVersion>16.0000</AppVersion></Properties>`);
+      Z.file('ppt/presentation.xml', HDR + `<p:presentation ${NS} saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>` +
+        this.slides.map((s) => `<p:sldId id="${255 + s.n}" r:id="rId${s.n + 1}"/>`).join('') +
+        `</p:sldIdLst><p:sldSz cx="${E(SW)}" cy="${E(SH)}"/><p:notesSz cx="6858000" cy="9144000"/><p:defaultTextStyle>${LVL(1800)}</p:defaultTextStyle></p:presentation>`);
+      const prels = [['rId1', 'slideMaster', 'slideMasters/slideMaster1.xml']];
+      this.slides.forEach((s) => prels.push(['rId' + (s.n + 1), 'slide', `slides/slide${s.n}.xml`]));
+      prels.push(['rId' + (n + 2), 'theme', 'theme/theme1.xml'], ['rId' + (n + 3), 'presProps', 'presProps.xml'], ['rId' + (n + 4), 'viewProps', 'viewProps.xml'], ['rId' + (n + 5), 'tableStyles', 'tableStyles.xml']);
+      Z.file('ppt/_rels/presentation.xml.rels', REL(prels));
+      Z.file('ppt/presProps.xml', HDR + `<p:presentationPr ${NS}/>`);
+      Z.file('ppt/viewProps.xml', HDR + `<p:viewPr ${NS}><p:normalViewPr><p:restoredLeft sz="15620"/><p:restoredTop sz="94660"/></p:normalViewPr><p:gridSpacing cx="76200" cy="76200"/></p:viewPr>`);
+      Z.file('ppt/tableStyles.xml', HDR + '<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>');
+      Z.file('ppt/theme/theme1.xml', THEME);
+      Z.file('ppt/slideMasters/slideMaster1.xml', MASTER);
+      Z.file('ppt/slideMasters/_rels/slideMaster1.xml.rels', REL([['rId1', 'slideLayout', '../slideLayouts/slideLayout1.xml'], ['rId2', 'theme', '../theme/theme1.xml']]));
+      Z.file('ppt/slideLayouts/slideLayout1.xml', LAYOUT);
+      Z.file('ppt/slideLayouts/_rels/slideLayout1.xml.rels', REL([['rId1', 'slideMaster', '../slideMasters/slideMaster1.xml']]));
+      this.slides.forEach((s) => { Z.file(`ppt/slides/slide${s.n}.xml`, s.xml()); Z.file(`ppt/slides/_rels/slide${s.n}.xml.rels`, s.relsXml()); });
+      Object.entries(this.media).forEach(([name, b64]) => Z.file('ppt/media/' + name, b64, { base64: true }));
+      // [Content_Types].xml must be the first entry
+      return Z.generate();
+    }
+  }
+
+  /* ---------------- S&L house style helpers ---------------- */
+  const PT = { title: '33515E', head: '14385C', ink: '25313D', ink2: '4A5866', muted: '6E7A88', faint: '9BA6B2', line: 'E4E8ED', card: 'D9E0E8', navy: '0C1F33', red: 'E41E26', white: 'FFFFFF', green: '12994B', amber: 'E3A400', bg: 'FBFAF8', wash: 'F5F7F9' };
+  const M = 0.5, CW = SW - 2 * M;
+  const STATUS_C = { 'Interested – met': '12994B', 'Interested': '14385C', 'Interested – unresponsive': 'E3A400', 'Not interested': 'D22630', 'No response': '9BA6B2', 'Waiting': '9BA6B2' };
+  const EXIT_C = { High: '12994B', Medium: 'E3A400', Low: '9BA6B2' };
+  const clip = (t, n) => { t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, Math.max(1, n - 1)).trimEnd() + '…' : t; };
+
+  function frame(deck, title, subtitle) {
+    const s = deck.addSlide(); s.bg = PT.bg;
+    s.image('chev.png', { x: 0.192, y: 0.182, w: 0.497, h: 0.539 });
+    s.text(title, { x: 0.81, y: 0.25, w: 11.9, h: 0.62, fontSize: 28, bold: true, color: PT.title, valign: 'middle' });
+    if (subtitle) {
+      s.rect({ x: 0.67, y: 0.98, w: 0.06, h: 0.34, fill: PT.red });
+      s.text(subtitle, { x: 0.82, y: 0.95, w: 11.9, h: 0.4, fontSize: 12.5, bold: true, color: PT.ink, valign: 'middle' });
+    }
+    s.image('logo.png', { x: 0.18, y: 7.1, w: 1.3, h: 0.2 });
+    s.text(String(s.n), { x: 12.83, y: 7.06, w: 0.45, h: 0.21, fontSize: 11, color: '000000', align: 'center' });
+    return s;
+  }
+  function heading(s, text, x, y, w) {
+    s.text(String(text).toUpperCase(), { x, y, w: w || 4, h: 0.24, fontSize: 11, bold: true, charSpacing: 0.6, color: PT.head, valign: 'bottom' });
+    s.rect({ x, y: y + 0.27, w: 0.42, h: 0.03, fill: PT.red });
+  }
+  const label = (s, text, x, y, w, o) => s.text(String(text).toUpperCase(), Object.assign({ x, y, w, h: 0.18, fontSize: 6.5, bold: true, charSpacing: 1, color: PT.muted }, o || {}));
+  function kpiCard(s, kpis, y) {
+    const h = 0.84; s.card({ x: M, y, w: CW, h });
+    const kw = CW / kpis.length;
+    kpis.forEach(([v, l, c], i) => {
+      const x = M + i * kw;
+      if (i) s.vline(x, y + 0.14, h - 0.28);
+      s.text(String(v), { x: x + 0.2, y: y + 0.1, w: kw - 0.3, h: 0.42, fontSize: 22, bold: true, color: c || PT.ink, valign: 'bottom' });
+      label(s, l, x + 0.2, y + 0.56, kw - 0.3);
+    });
+    return y + h;
+  }
+  const dot = (c) => ({ text: '● ', options: { color: c || PT.faint } });
+  const navyHead = (cols, fs) => cols.map((t, k) => ({ text: String(t).replace(/#$/, ''), options: { bold: true, color: PT.white, fill: PT.navy, fontSize: fs || 9, noLine: true, align: typeof t === 'string' && t.endsWith('#') ? 'right' : 'left' } }));
+
+  // paginated table across slides
+  function tableSlides(deck, title, subtitle, cols, colW, rows, opt) {
+    opt = opt || {};
+    const per = opt.perSlide || 14, fs = opt.fontSize || 9, rowH = opt.rowH || 0.36;
+    const pages = Math.max(1, Math.ceil(rows.length / per));
+    for (let p = 0; p < pages; p++) {
+      const s = frame(deck, title + (pages > 1 ? `  (${p + 1}/${pages})` : ''), subtitle);
+      const chunk = rows.slice(p * per, p * per + per);
+      const body = chunk.length ? chunk : [[{ text: opt.empty || 'Nothing to show.', options: { italic: true, color: PT.muted } }].concat(cols.slice(1).map(() => ''))];
+      s.table([navyHead(cols, fs)].concat(body), { x: M, y: 1.55, colW, rowH: [0.32].concat(body.map(() => rowH)), fontSize: fs });
+      if (opt.note) s.text(opt.note, { x: M, y: 6.78, w: CW, h: 0.22, fontSize: 7.5, color: PT.muted });
+    }
+  }
+
+  /* ---------------- the weekly investor deck ---------------- */
+  async function investorDeck(ctx) {
+    const { rows, IV, mandates, params, today, viewLabel, weekUpdates } = ctx;
+    const deck = new Deck('S&L Investor Update');
+    deck.addMedia('chev.png', G.SL_IMG.chev); deck.addMedia('logo.png', G.SL_IMG.logo);
+    const dateStr = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const has = IV.has;
+    const met = rows.filter((r) => r.sl_status === 'Interested – met');
+    const intr = rows.filter((r) => String(r.sl_status).startsWith('Interested'));
+    const notint = rows.filter((r) => r.sl_status === 'Not interested');
+    const exits = rows.filter((r) => r.exit_signal === 'High' || r.exit_signal === 'Medium');
+    const buyers = rows.filter((r) => r.acquirer_role && r.acquirer_role !== '—');
+    const due = rows.filter((r) => IV.overdue(r, today));
+
+    /* 1. Summary */
+    let s = frame(deck, 'Investor Coverage: Weekly Update', `India investor list · as of ${dateStr}`);
+    let y = kpiCard(s, [[rows.length, 'Investors tracked'], [met.length, 'Met S&L, still keen', PT.green], [intr.length, 'Interested (all)'], [notint.length, 'Not interested'], [exits.length, 'Exit signals (sell-side)'], [buyers.length, 'Buyers / acquirers'], [due.length, 'Follow-ups overdue', due.length ? 'D22630' : PT.ink]], 1.5) + 0.2;
+    const ch = 6.66 - y, w3 = (CW - 0.4) / 3;
+    // card A: by view
+    s.card({ x: M, y, w: w3, h: ch }); heading(s, 'By view', M + 0.22, y + 0.12, w3 - 0.4);
+    const lensRows = [['Funding · equity', 'Funding – equity'], ['Funding · debt', 'Funding – debt'], ['Sell-side M&A (exit-seeking)', 'Sell-side M&A'], ['Buy-side M&A (acquirers)', 'Buy-side M&A'], ['Exit & liquidity partners', 'Exit & liquidity']]
+      .map(([l, k]) => { const v = rows.filter((r) => has(r.lenses, k)); return [{ text: l, options: { color: PT.ink2 } }, { text: String(v.length), options: { bold: true, align: 'right' } }, { text: String(v.filter((r) => r.sl_status === 'Interested – met').length), options: { align: 'right', color: PT.green } }]; });
+    s.table([[{ text: '', options: { noLine: true } }, { text: 'Investors', options: { bold: true, color: PT.muted, fontSize: 7, align: 'right' } }, { text: 'Met', options: { bold: true, color: PT.muted, fontSize: 7, align: 'right' } }]].concat(lensRows), { x: M + 0.22, y: y + 0.55, colW: [w3 * 0.58, w3 * 0.17, w3 * 0.13], rowH: 0.34, fontSize: 9.5 });
+    // card B: by owner
+    const bx = M + w3 + 0.2;
+    s.card({ x: bx, y, w: w3, h: ch }); heading(s, 'By S&L owner', bx + 0.22, y + 0.12, w3 - 0.4);
+    const owners = {};
+    rows.forEach((r) => IV.split(r.sl_owner, ',').forEach((o) => { owners[o] = owners[o] || { n: 0, met: 0, due: 0 }; owners[o].n++; if (r.sl_status === 'Interested – met') owners[o].met++; if (IV.overdue(r, today)) owners[o].due++; }));
+    const ol = Object.entries(owners).sort((a, b) => b[1].n - a[1].n).slice(0, 9);
+    s.table([['Owner', 'Investors', 'Met', 'Overdue'].map((t, i) => ({ text: t, options: { bold: true, color: PT.muted, fontSize: 7, align: i ? 'right' : 'left' } }))]
+      .concat(ol.map(([o, v]) => [{ text: clip(o, 22), options: { color: PT.ink2 } }, { text: String(v.n), options: { bold: true, align: 'right' } }, { text: String(v.met), options: { align: 'right', color: PT.green } }, { text: String(v.due), options: { align: 'right', color: v.due ? 'D22630' : PT.faint } }])),
+      { x: bx + 0.22, y: y + 0.55, colW: [w3 * 0.44, w3 * 0.17, w3 * 0.12, w3 * 0.15], rowH: 0.3, fontSize: 9 });
+    // card C: sectors
+    const cx = M + 2 * (w3 + 0.2);
+    s.card({ x: cx, y, w: w3, h: ch }); heading(s, 'Coverage by sector', cx + 0.22, y + 0.12, w3 - 0.4);
+    const sec = {}; rows.forEach((r) => IV.split(r.sectors_text).forEach((k) => { sec[k] = (sec[k] || 0) + 1; }));
+    const sl = Object.entries(sec).sort((a, b) => b[1] - a[1]).slice(0, 11), smax = sl.length ? sl[0][1] : 1;
+    sl.forEach(([k, v], i) => {
+      const yy = y + 0.6 + i * 0.29, lw = w3 * 0.47, bw = w3 - 0.44 - lw - 0.4;
+      s.text(clip(k, 30), { x: cx + 0.22, y: yy, w: lw, h: 0.24, fontSize: 8, color: PT.ink2, valign: 'middle' });
+      s.rect({ x: cx + 0.22 + lw, y: yy + 0.07, w: bw, h: 0.1, fill: PT.line });
+      s.rect({ x: cx + 0.22 + lw, y: yy + 0.07, w: Math.max(0.03, bw * v / smax), h: 0.1, fill: PT.head });
+      s.text(String(v), { x: cx + w3 - 0.6, y: yy, w: 0.38, h: 0.24, fontSize: 8, bold: true, align: 'right', valign: 'middle' });
+    });
+    s.text('Counts from the S&L investor dashboard. An investor can sit in several views and sectors. "Overdue" = still interested, no logged action in 14+ days.', { x: M, y: 6.76, w: CW, h: 0.22, fontSize: 7.5, color: PT.muted });
+
+    /* 2. This week's updates */
+    if (weekUpdates && weekUpdates.length) {
+      tableSlides(deck, "This Week's Updates", 'Status changes and notes logged by the team in the last 7 days', ['Date', 'Investor', 'Status', 'Next action / note', 'Owner'], [1.1, 2.6, 2.0, 5.2, 1.43],
+        weekUpdates.map((u) => [u.date || '', { text: clip(u.name, 34), options: { bold: true } }, { text: [dot(STATUS_C[u.status]), { text: u.status || '—' }] }, clip([u.next, u.note].filter(Boolean).join(' — '), 120), clip(u.owner, 20)]), { perSlide: 13 });
+    }
+
+    /* 3. Sell-side leads */
+    const exAll = exits.slice().sort((a, b) => (IV.EXR[b.exit_signal] || 0) - (IV.EXR[a.exit_signal] || 0) || (Number(b.tx_live) || 0) - (Number(a.tx_live) || 0));
+    const heur = (r) => /^Large live India portfolio/.test(String(r.exit_note || ''));
+    const ex = exAll.filter((r) => !heur(r)).concat(exAll.filter(heur).slice(0, 10));
+    tableSlides(deck, 'Sell-side Leads: Investors Signalling Exits', 'Their portfolio companies are candidates for sell-side mandates', ['Investor', 'Signal', 'Evidence', 'Live India cos#', 'M&A exits#', 'S&L status', 'Owner'], [2.25, 0.8, 4.75, 0.95, 0.8, 1.6, 1.18],
+      ex.map((r) => [{ text: clip(r.name, 32), options: { bold: true } }, { text: [dot(EXIT_C[r.exit_signal]), { text: r.exit_signal }] }, clip(r.exit_note, 150), { text: r.tx_live == null ? '—' : String(r.tx_live), options: { align: 'right' } }, { text: r.tx_acquired == null ? '—' : String(r.tx_acquired), options: { align: 'right' } }, { text: [dot(STATUS_C[r.sl_status]), { text: r.sl_status }] }, clip(r.sl_owner, 20)]),
+      { perSlide: 12, rowH: 0.4, fontSize: 8.5, note: `High = told S&L or states publicly it is exiting. Medium = open to exit help, or a large live portfolio with a solid M&A record (top ${Math.min(10, exAll.filter(heur).length)} of ${exAll.filter(heur).length} shown). Confirm before acting.` });
+
+    /* 4. Buyer universe */
+    tableSlides(deck, 'Buyer Universe: Who Acquires', 'Control PE, bolt-on platforms, strategic CVCs, search funds and secondaries buyers', ['Investor', 'Buyer role', 'What they buy', 'Ticket', 'S&L status'], [2.3, 1.9, 5.4, 1.4, 1.33],
+      buyers.map((r) => [{ text: clip(r.name, 32), options: { bold: true } }, clip(r.acquirer_role, 30), clip(r.acquirer_note, 160), clip(r.ticket_text, 28), { text: [dot(STATUS_C[r.sl_status]), { text: r.sl_status }] }]),
+      { perSlide: 12, rowH: 0.4, fontSize: 8.5 });
+
+    /* 5. Mandates */
+    if (mandates && mandates.length) {
+      s = frame(deck, 'Live Mandates: Best-fit Investors', 'Top matches from the dashboard; investors who already said no are excluded');
+      const cols = 4, rowsN = Math.ceil(mandates.length / cols), gw = (CW - 0.2 * (cols - 1)) / cols, gh = (5.15 - 0.2 * (rowsN - 1)) / rowsN;
+      mandates.forEach((m, i) => {
+        const gx = M + (i % cols) * (gw + 0.2), gy = 1.55 + Math.floor(i / cols) * (gh + 0.2);
+        s.card({ x: gx, y: gy, w: gw, h: gh });
+        s.text(m.name, { x: gx + 0.18, y: gy + 0.1, w: gw - 0.36, h: 0.3, fontSize: 12, bold: true, color: PT.head });
+        s.text(m.need + ' · ' + m.sector, { x: gx + 0.18, y: gy + 0.4, w: gw - 0.36, h: 0.22, fontSize: 7.5, color: PT.muted });
+        s.rect({ x: gx + 0.18, y: gy + 0.66, w: 0.42, h: 0.03, fill: PT.red });
+        const LK = { 'Funding – equity': 'equity', 'Funding – debt': 'debt', 'Sell-side M&A': 'sell', 'Buy-side M&A': 'buy', 'Exit & liquidity': 'exit' };
+        const p = { lens: LK[m.lens] || 'all', sector: m.sector, amt: m.amount_cr == null ? '' : m.amount_cr, mcol: m.col || '', status: 'open', agn: true };
+        const list = IV.sorted(IV.view(rows, p), p);
+        const nShow = Math.max(3, Math.floor((gh - 0.85) / 0.23));
+        const runs = [];
+        list.slice(0, nShow).forEach((r) => runs.push(dot(STATUS_C[r.sl_status]), { text: clip(r.name, 30), options: { bold: true, color: PT.ink } }, { text: '  ' + clip(r.ticket_text, 20), options: { color: PT.muted, fontSize: 7, breakLine: true } }));
+        if (!list.length) runs.push({ text: 'No match with current data.', options: { italic: true, color: PT.muted } });
+        else runs.push({ text: `${list.length} matching investor${list.length === 1 ? '' : 's'} in total`, options: { italic: true, color: PT.muted, fontSize: 7, paraSpaceBefore: 4 } });
+        s.text(runs, { x: gx + 0.18, y: gy + 0.8, w: gw - 0.36, h: gh - 0.9, fontSize: 8.5 });
+      });
+      s.text([dot(STATUS_C['Interested – met']), { text: 'Met S&L    ' }, dot(STATUS_C['Interested']), { text: 'Interested    ' }, dot(STATUS_C['Interested – unresponsive']), { text: 'Interested but unresponsive    ' }, dot(PT.faint), { text: 'No status yet' }], { x: M, y: 6.78, w: CW, h: 0.22, fontSize: 7.5, color: PT.muted });
+    }
+
+    /* 6. Follow-ups due */
+    const dated = due.filter((r) => IV.daysSince(r, today) < 9999).sort((a, b) => IV.daysSince(b, today) - IV.daysSince(a, today));
+    const dl = dated.concat(due.filter((r) => IV.daysSince(r, today) >= 9999)).slice(0, 26);
+    tableSlides(deck, 'Follow-ups Due', 'Interested investors with no logged action in 14+ days', ['Owner', 'Investor', 'Status', 'Last action', 'Days#', 'Next action'], [1.3, 2.5, 2.0, 1.2, 0.7, 4.63],
+      dl.map((r) => { const d = IV.daysSince(r, today); return [clip(r.sl_owner, 16), { text: clip(r.name, 32), options: { bold: true } }, { text: [dot(STATUS_C[r.sl_status]), { text: r.sl_status }] }, r.sl_last_action || 'not logged', { text: d >= 9999 ? '—' : String(d), options: { align: 'right', bold: true, color: 'D22630' } }, clip(r.sl_next_action, 120)]; }),
+      { perSlide: 13, fontSize: 8.5, empty: 'No overdue follow-ups.', note: due.length > dl.length ? `Oldest ${dl.length} of ${due.length} overdue follow-ups shown; the full list is on the dashboard.` : '' });
+
+    /* 7. Current view */
+    const cv = IV.sorted(IV.view(rows, params), params);
+    const cap = cv.slice(0, 52);
+    tableSlides(deck, 'Investors in the Current View', viewLabel, ['Investor', 'Type', 'Stage', 'Ticket', 'Sectors', 'S&L status', 'Owner'], [2.3, 1.4, 1.7, 1.55, 2.5, 1.6, 1.28],
+      cap.map((r) => [{ text: clip(r.name, 32), options: { bold: true } }, clip(r.type, 22), clip(r.stage_text, 34), clip(r.ticket_text, 28), clip(r.sectors_text, 60), { text: [dot(STATUS_C[r.sl_status]), { text: r.sl_status }] }, clip(r.sl_owner, 20)]),
+      { perSlide: 13, fontSize: 8.5, note: cv.length > cap.length ? `Showing the top ${cap.length} of ${cv.length} investors in this view; see the dashboard for the rest.` : '' });
+    return deck;
+  }
+
+  G.SLPPTX = { Deck, investorDeck };
+})(typeof window !== 'undefined' ? window : globalThis);
